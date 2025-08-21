@@ -1,0 +1,170 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   cub3d.h                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mboulagh <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/08/18 17:50:32 by mboulagh          #+#    #+#             */
+/*   Updated: 2025/08/20 18:52:21 by mboulagh         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#ifndef CUB3D_H
+# define CUB3D_H
+
+#include <mlx.h>
+#include <math.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h>
+#include <fcntl.h>
+#include <sys/time.h>
+#include <string.h>
+# include <sys/errno.h>
+typedef struct s_game t_game;
+typedef struct s_map
+{
+	int		count_c;
+	int		num_lines;
+	int		line_len;
+	int		fd;
+
+}			t_map;
+
+typedef enum e_direction
+{
+	NORTH,
+	SOUTH,
+	EAST,
+	WEST
+}	t_direction;
+
+typedef struct s_ray
+{
+	t_direction dir;
+	int v_inter;
+	int h_inter;
+	double angle;
+	double distance;
+}	t_ray;
+
+typedef struct s_image 
+{
+	void *img;
+	int bits_per_pixel;
+	int endianess;
+	int size_len;
+	char *img_ptr;
+}	t_image;
+
+typedef struct s_vars
+{
+	void	*mlx;
+	void	*win;
+	double		player_x;
+	double		player_y;
+	int		index;
+	void	*sprite;
+	char	**map;
+	char	**visited;
+	void	*walls;
+	void	*collect;
+	void	*exit;
+	int		moves;
+	t_ray	*rays;
+	t_image img;
+	double	agl_p;
+	int		collected;
+	t_map	info_map;
+	char	*num_moves;
+	int		exit_code;
+	t_game *game;
+}			t_vars;
+
+#define EPS 1e-6
+# include <libc.h>
+# include "mlx.h"
+
+# define MAP_C       " \n01SNWE"
+# define IS_PLAYER   "SNWE"
+# define MAP_FD      0
+# define NO          1
+# define SO          2
+# define WE          3
+# define EA          4
+# define F           5
+# define C           6
+
+typedef struct s_malloc
+{
+	void				*ptr;
+	struct s_malloc		*next;
+}	t_malloc;
+
+void	*ft_malloc(size_t size);
+void	free_malloc_list(int status);
+
+typedef struct s_game
+{
+	char	**map_2d;
+	char	**new_map_2d;
+	char	*map_1d;
+	int		x;
+	int		player;
+	int		player_x;
+	int		player_y;
+	int		y;
+	char	*file;
+	char	*buff;
+	char	**buff_2d;
+	int		fd;
+	char	*content;
+	char	**content_2d;
+	char	*file_no;
+	char	*file_so;
+	char	*file_we;
+	char	*file_ea;
+	int		fd_no;
+	int		fd_so;
+	int		fd_we;
+	int		fd_ea;
+	int		is_f;
+	int		is_c;
+	int		path;
+	int		f_c;
+	int		fds[5];
+	int		floor[3];
+	int		color[3];
+}	t_game;
+void	*ft_memcpy(void *dst, void *src, size_t n);
+void	*ft_memset(void *b, int c, size_t len);
+int		ft_atoi(char *str);
+void	ft_bzero(void *s, size_t n);
+void	*ft_calloc(size_t count, size_t size);
+char	**ft_split(char *s, char c);
+int		ft_strncmp(char *s1, char *s2, size_t n);
+char	*ft_strrchr(char *str, int c);
+char	*ft_substr(char *s, unsigned int start, size_t len);
+char	*ft_strjoin(char *s1, char *s2);
+int		ft_strlen(char *s);
+char	*ft_strchr(char *str, char c);
+char	*ft_strdup(char *s1);
+char	*get_next_line(int fd);
+size_t	ft_strlcpy(char *dst, char *src, size_t n);
+int		parsing(t_game *game);
+void	get_max_len(t_game *game);
+int		get_new_map(t_game *game);
+int		valid_map_char(t_game *game);
+int		puts_error(int flag_exit);
+void	tab_to_space(char *buff);
+int		ac_split(char **av);
+int		is_emty(char *str);
+int		is_arg(char *arg, t_game *game);
+int		hundle_texture_file(t_game *game, int arg);
+void	help_color(t_game *game, int arg, char **args);
+int		is_valid_color(t_game *game, int arg);
+void	print_grid(char **grid);
+int		is_valid_ext(t_game *game, char *ext, int flag_fd);
+
+#endif
