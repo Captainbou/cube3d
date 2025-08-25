@@ -443,6 +443,33 @@ int main(int c, char **v)
 		return (1);
 	}
 	init_vars(&vars);
+	    vars.img_arr[NORTH].img = mlx_xpm_file_to_image(vars.mlx, "wall.xpm",
+        &vars.img_arr[NORTH].w, &vars.img_arr[NORTH].h);
+    vars.img_arr[NORTH].img_ptr = mlx_get_data_addr(vars.img_arr[NORTH].img,
+        &vars.img_arr[NORTH].bits_per_pixel,
+        &vars.img_arr[NORTH].size_len,
+        &vars.img_arr[NORTH].endianess);
+
+    vars.img_arr[EAST].img = mlx_xpm_file_to_image(vars.mlx, "wall.xpm",
+        &vars.img_arr[EAST].w, &vars.img_arr[EAST].h);
+    vars.img_arr[EAST].img_ptr = mlx_get_data_addr(vars.img_arr[EAST].img,
+        &vars.img_arr[EAST].bits_per_pixel,
+        &vars.img_arr[EAST].size_len,
+        &vars.img_arr[EAST].endianess);
+
+    vars.img_arr[SOUTH].img = mlx_xpm_file_to_image(vars.mlx, "wall.xpm",
+        &vars.img_arr[SOUTH].w, &vars.img_arr[SOUTH].h);
+    vars.img_arr[SOUTH].img_ptr = mlx_get_data_addr(vars.img_arr[SOUTH].img,
+        &vars.img_arr[SOUTH].bits_per_pixel,
+        &vars.img_arr[SOUTH].size_len,
+        &vars.img_arr[SOUTH].endianess);
+
+    vars.img_arr[WEST].img = mlx_xpm_file_to_image(vars.mlx, "wall.xpm",
+        &vars.img_arr[WEST].w, &vars.img_arr[WEST].h);
+    vars.img_arr[WEST].img_ptr = mlx_get_data_addr(vars.img_arr[WEST].img,
+        &vars.img_arr[WEST].bits_per_pixel,
+        &vars.img_arr[WEST].size_len,
+        &vars.img_arr[WEST].endianess);
 	draw_player(vars.player_x, vars.player_y,&vars);
 	draw_walls(&vars);
      
@@ -452,3 +479,4 @@ int main(int c, char **v)
 	// mlx_loop_hook(vars.mlx, render, &vars);
 	mlx_loop(vars.mlx);
 }
+

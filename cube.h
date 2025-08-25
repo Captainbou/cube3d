@@ -9,6 +9,10 @@
 # include <sys/errno.h>
 #include "libft/libft.h"
 
+// #define 
+// #define 
+// #define 
+// #define 
 typedef struct s_map
 {
 	int		count_c;
@@ -41,6 +45,8 @@ typedef struct s_image
 	int bits_per_pixel;
 	int endianess;
 	int size_len;
+	int w;
+	int h;
 	char *img_ptr;
 }	t_image;
 
@@ -48,6 +54,7 @@ typedef struct s_vars
 {
 	void	*mlx;
 	void	*win;
+	void	*text;
 	double		player_x;
 	double		player_y;
 	int		index;
@@ -59,6 +66,8 @@ typedef struct s_vars
 	void	*exit;
 	int		moves;
 	t_ray	*rays;
+	t_image img_arr[4];
+	t_image *img_text;
 	t_image img;
 	double	agl_p;
 	int		collected;
