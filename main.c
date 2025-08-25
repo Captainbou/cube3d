@@ -13,7 +13,6 @@ static double normalize_angle(double angle)
 void init_vars(t_vars *data)
 {
 	data->index = 0;
-	data->collected = 0;
 	data->exit_code = 0;
 	data->agl_p = 0;
 	data->mlx = mlx_init();
@@ -58,8 +57,10 @@ double speed = 10;
 	double next_y;
 	int tile_x;
 	int tile_y;
-
-    if (keycode == 13)
+		if (keycode == 53)
+			exit(1);
+			// wsda
+    if (keycode == 13) //'W'
     {
 		next_x = data->player_x + cos(data->agl_p) * speed;
 		next_y = data->player_y + sin(data->agl_p) * speed;
@@ -71,7 +72,7 @@ double speed = 10;
 			data->player_y += sin(data->agl_p) * speed;
 		}
     }
-    else if (keycode == 1)
+    else if (keycode == 1) //'S'
     {
 		next_x = data->player_x - cos(data->agl_p) * speed;
 		next_y = data->player_y - sin(data->agl_p) * speed;
@@ -83,28 +84,30 @@ double speed = 10;
         	data->player_y -= sin(data->agl_p) * speed;
 		}
     }
-    else if (keycode == 2)
+	else if (keycode == 2) // 'D' - strafe right
+	{
+    next_x = data->player_x + cos(data->agl_p + M_PI_2) * speed;
+    next_y = data->player_y + sin(data->agl_p + M_PI_2) * speed;
+    tile_x = (int)(next_x / 32);
+    tile_y = (int)(next_y / 32);
+    if (data->map[tile_y][tile_x] != '1')
     {
-		next_x = data->player_x - cos(data->agl_p) * speed;
-		tile_x = (int)next_x / 32;
-		tile_y = (int)next_y / 32;
-		if(data->map[tile_y][tile_x] != '1')
-		{
-        	data->player_x -= cos(data->agl_p) * speed;
-        	data->player_y -= sin(data->agl_p) * speed;
-		}
+        data->player_x = next_x;
+        data->player_y = next_y;
     }
-    else if (keycode == 0)
+	}
+	else if (keycode == 0) // 'A' - strafe left
+	{
+    next_x = data->player_x + cos(data->agl_p - M_PI_2) * speed;
+    next_y = data->player_y + sin(data->agl_p - M_PI_2) * speed;
+    tile_x = (int)(next_x / 32);
+    tile_y = (int)(next_y / 32);
+    if (data->map[tile_y][tile_x] != '1')
     {
-		next_x = data->player_x + cos(data->agl_p) * speed;
-		tile_x = (int)next_x / 32;
-		tile_y = (int)next_y / 32;
-		if(data->map[tile_y][tile_x] != '1')
-		{
-        	data->player_x -= cos(data->agl_p) * speed;
-        	data->player_y -= sin(data->agl_p) * speed;
-		}
+        data->player_x = next_x;
+        data->player_y = next_y;
     }
+	}
     else if (keycode == 123) 
     {
         data->agl_p =normalize_angle(data->agl_p - 0.1); 
@@ -249,6 +252,24 @@ void draw_player_direction_line(t_vars *data, int index, double angle)
     //     i+=step_size;
     // }
 }
+int get_der(t_vars *data,int i)
+{
+if ( data->rays[i].h_inter == 0) // vertical intersection
+{
+	if ( data->rays[i].angle > M_PI_2 &&  data->rays[i].angle < 3*M_PI_2)
+     return  WEST;   // facing left
+else
+     return  EAST;   // facing right
+	}
+else if ( data->rays[i].h_inter == 1) // horizontal intersection
+{
+  	if ( data->rays[i].angle > 0 &&  data->rays[i].angle < M_PI)
+    	   return  NORTH;  // facing up
+	  else
+  	     return  SOUTH;  // facing down
+}
+	return ( 0);
+}
 void put_fov(t_vars *data)
 {
     double fov = 60.0 * (M_PI / 180.0);
@@ -257,7 +278,9 @@ void put_fov(t_vars *data)
         return;
     double start = normalize_angle(data->agl_p - fov / 2.0);
     double step = fov / (double)rays_count;
-    for (int i = 0; i < rays_count; i++)
+    puts("----------------------------------------------------------------------------------------------------------->");
+		// printf("palyer x %d  player y %d\n",rays_count);
+		for (int i = 0; i < rays_count; i++)
     {
         data->rays[i].angle = normalize_angle(start + i * step);
         draw_player_direction_line(data, i, data->rays[i].angle);
@@ -272,15 +295,28 @@ void put_fov(t_vars *data)
         int wallbot = ((data->info_map.num_lines*32) / 2) + wallhstrip/2;
         if(wallbot > data->info_map.num_lines*32)
             wallbot = data->info_map.num_lines*32;
+			data->rays[i].dir = get_der(data,i);
+		printf("the ray is %d , walllbot == %d ,, walltop == %d \n",i,wallbot,walltop);
+		printf("palyer x %f  player y %f\n",data->player_x/ 32,data->player_y/ 32);
+		double hit_x = data->player_x + data->rays[i].distance * cos(data->rays[i].angle);
+		double hit_y = data->player_y + data->rays[i].distance * sin(data->rays[i].angle);
+		if (data->rays[i].dir == NORTH)
+        printf("NORTH\n");
+    else if (data->rays[i].dir == SOUTH)
+        printf("SOUTH\n");
+    else if (data->rays[i].dir == EAST)
+        printf("EAST\n");
+    else if (data->rays[i].dir == WEST)
+        printf("WEST\n");
+		printf("hit_X %f hit_y %f\n",hit_x/ 32,hit_y/ 32);
+		for(int y = walltop ; y < wallbot;y++)
+    {
+      if(data->rays[i].h_inter == 1)
+      put_pixel_to_image(i,y,0,data);
+      else
+        put_pixel_to_image(i,y,0xFFFFFF,data);
+     }
 
-        printf("walllbot == %d ,, walltop == %d \n",wallbot,walltop);
-        for(int y = walltop ; y < wallbot;y++)
-        {
-            if(data->rays[i].h_inter == 1)
-                put_pixel_to_image(i,y,0xFFF0F0,data);
-            else
-                put_pixel_to_image(i,y,0xFFFFFF,data);
-        }
     }
 }
 
@@ -368,7 +404,7 @@ int hook(int keycode, t_vars *data)
 	ft_move(keycode, data);
 	// draw_walls(data);
 	// draw_player(data->player_x, data->player_y,data);
-    draw_floor_cieling(data);
+   draw_floor_cieling(data);
 	put_fov(data);
 	mlx_put_image_to_window(data->mlx,data->win,data->img.img,0,0);
 
