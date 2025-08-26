@@ -256,10 +256,10 @@ int get_der(t_vars *data,int i)
 {
 if ( data->rays[i].h_inter == 0) // vertical intersection
 {
-	if ( data->rays[i].angle > M_PI_2 &&  data->rays[i].angle < 3*M_PI_2)
+	if ( data->rays[i].angle > M_PI_2 &&  data->rays[i].angle < 3 * M_PI_2)
      return  WEST;   // facing left
-else
-     return  EAST;   // facing right
+    else
+         return  EAST;   // facing right
 	}
 else if ( data->rays[i].h_inter == 1) // horizontal intersection
 {
@@ -278,14 +278,12 @@ void put_fov(t_vars *data)
         return;
     double start = normalize_angle(data->agl_p - fov / 2.0);
     double step = fov / (double)rays_count;
-    puts("----------------------------------------------------------------------------------------------------------->");
-		// printf("palyer x %d  player y %d\n",rays_count);
 		for (int i = 0; i < rays_count; i++)
     {
         data->rays[i].angle = normalize_angle(start + i * step);
         draw_player_direction_line(data, i, data->rays[i].angle);
         double prepdist = data->rays[i].distance * cos(data->rays[i].angle - data->agl_p);
-        double projplane = ((data->info_map.line_len *32) / 2) + (tan(fov)/2);
+double projplane = (data->info_map.line_len * 32) / (2 * tan(fov / 2));
         double wallheight = (32/prepdist) * projplane;
         int wallhstrip = (int)wallheight;
         // printf("%d\n",wallhstrip);
@@ -296,26 +294,27 @@ void put_fov(t_vars *data)
         if(wallbot > data->info_map.num_lines*32)
             wallbot = data->info_map.num_lines*32;
 			data->rays[i].dir = get_der(data,i);
-		printf("the ray is %d , walllbot == %d ,, walltop == %d \n",i,wallbot,walltop);
-		printf("palyer x %f  player y %f\n",data->player_x/ 32,data->player_y/ 32);
+        data->img_text = &data->img_arr[data->rays[i].dir];
 		double hit_x = data->player_x + data->rays[i].distance * cos(data->rays[i].angle);
 		double hit_y = data->player_y + data->rays[i].distance * sin(data->rays[i].angle);
-		if (data->rays[i].dir == NORTH)
-        printf("NORTH\n");
-    else if (data->rays[i].dir == SOUTH)
-        printf("SOUTH\n");
-    else if (data->rays[i].dir == EAST)
-        printf("EAST\n");
-    else if (data->rays[i].dir == WEST)
-        printf("WEST\n");
-		printf("hit_X %f hit_y %f\n",hit_x/ 32,hit_y/ 32);
-		for(int y = walltop ; y < wallbot;y++)
-    {
-      if(data->rays[i].h_inter == 1)
-      put_pixel_to_image(i,y,0,data);
-      else
-        put_pixel_to_image(i,y,0xFFFFFF,data);
-     }
+		double wall_x;
+        if (data->rays[i].dir == EAST || data->rays[i].dir == WEST)
+            wall_x = fmod(hit_y, 32) / 32.0;
+        else
+            wall_x = fmod(hit_x, 32) / 32.0;
+        int tex_x = (int)(wall_x * data->img_text->w);
+        int tex_y;
+        double step_tex = (data->img_text->h) / wallheight;
+        double  data_text_pos = 0.0;
+        data_text_pos = (walltop - (data->info_map.num_lines * 32) / 2 + wallheight / 2) * step_tex;
+        for(int y = walltop ; y < wallbot;y++)
+        {
+            tex_y =(int)data_text_pos;
+            data_text_pos += step_tex ;
+            char *pos = data->img_text->img_ptr + (tex_y * data->img_text->size_len) + (tex_x *( data->img_text->bits_per_pixel / 8));
+            int color = *(unsigned int *)pos; // assuming RGBA or ARGB 32 bits
+            put_pixel_to_image(i, y, color, data);
+        }
 
     }
 }
