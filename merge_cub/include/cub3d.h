@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zbouchra <zbouchra@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: mboulagh <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/18 17:50:32 by mboulagh          #+#    #+#             */
-/*   Updated: 2025/08/29 16:33:39 by zbouchra         ###   ########.fr       */
+/*   Updated: 2025/08/29 17:25:08 by mboulagh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -116,7 +116,9 @@ typedef struct s_game
 	char	**new_map_2d;
 	char	*map_1d;
 	int		x;
+	char		player_char;
 	int		player;
+	double 	init_angle;
 	int		player_x;
 	int		player_y;
 	int		y;

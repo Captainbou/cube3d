@@ -6,7 +6,7 @@
 /*   By: mboulagh <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/19 18:38:33 by mboulagh          #+#    #+#             */
-/*   Updated: 2025/08/20 18:51:34 by mboulagh         ###   ########.fr       */
+/*   Updated: 2025/08/29 17:26:11 by mboulagh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,13 +61,18 @@ int	valid_map_char(t_game *game)
 			if (strchr(IS_PLAYER, game->new_map_2d[y][x]))
 			{
 				player++;
-				game->player_y = y;
-				game->player_x = x;
+				game->player_char = game->new_map_2d[y][x];
+				game->player_y = (y * 32) + 16;
+				game->player_x = (x * 32) + 16;
 			}
 			x++;
 		}
 		y++;
 	}
+game->init_angle = (double)(game->player_char == 'N')*(M_PI_2) 
+							+ (double)(game->player_char == 'S')*(M_PI*3/2)
+							+ (double)(game->player_char == 'E')*(0)       
+							+ (double)(game->player_char == 'W')*(M_PI);  
 	return (is_wall_limit(game, player));
 }
 

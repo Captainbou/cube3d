@@ -51,20 +51,6 @@ void init_vars(t_vars *data)
 	}
 	int i = 0;
 	int j;
-	while (data->map[i])
-	{
-		j = 0;
-		while (data->map[i][j])
-		{
-			if (data->map[i][j] == 'N')
-			{
-				data->player_y = (i * 32) + 16;
-				data->player_x = (j * 32) + 16;
-			}
-			j++;
-		}
-		i++;
-	}
 	data->img.img = mlx_new_image(data->mlx,(data->info_map.line_len)*32,data->info_map.num_lines*32);
     	data->img.img_ptr = mlx_get_data_addr(data->img.img, &data->img.bits_per_pixel,&data->img.size_len, &data->img.endianess);
 
@@ -388,6 +374,10 @@ int main(int c, char **v)
 	vars.map = game.new_map_2d;
     vars.game = &game;
 	init_vars(&vars);
+	vars.player_x =game.player_x;
+	vars.player_y =game.player_y;
+	vars.agl_p = game.init_angle;
+	printf("%f  %f\n",vars.agl_p,game.init_angle);
 	vars.img_arr[NORTH].img = mlx_xpm_file_to_image(vars.mlx, "wall.xpm",
     &vars.img_arr[NORTH].w, &vars.img_arr[NORTH].h);
     vars.img_arr[NORTH].img_ptr = mlx_get_data_addr(vars.img_arr[NORTH].img,
