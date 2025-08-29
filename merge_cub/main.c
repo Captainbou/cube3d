@@ -40,9 +40,9 @@ void init_vars(t_vars *data)
 	{
 		data->exit_code = 1;
 	}
-	data->win = mlx_new_window(data->mlx, (data->info_map.line_len) * 32,
-							   (data->info_map.num_lines-1) * 32, "cub3d");
-	data->rays = malloc(sizeof(t_ray) * data->info_map.line_len *32);
+	data->win = mlx_new_window(data->mlx, WIDTH,
+							   HEIGHT, "cub3d");
+	data->rays = malloc(sizeof(t_ray) * WIDTH);
 	if (!data->win)
 	{
 		free(data->mlx);
@@ -51,7 +51,7 @@ void init_vars(t_vars *data)
 	}
 	int i = 0;
 	int j;
-	data->img.img = mlx_new_image(data->mlx,(data->info_map.line_len)*32,data->info_map.num_lines*32);
+	data->img.img = mlx_new_image(data->mlx,WIDTH,HEIGHT);
     	data->img.img_ptr = mlx_get_data_addr(data->img.img, &data->img.bits_per_pixel,&data->img.size_len, &data->img.endianess);
 
 	// init_paths(data);
@@ -129,7 +129,7 @@ double speed = 10;
 
 int put_pixel_to_image(int x,int y,int color,t_vars *data)
 {
-	if(x < 0 || x > (data->info_map.line_len)*32 || y < 0 || y > data->info_map.num_lines*32)
+	if(x < 0 || x > WIDTH || y < 0 || y > HEIGHT)
 			return 1;
 	
 	char *pos = data->img.img_ptr + (y * data->img.size_len) + (x *( data->img.bits_per_pixel / 8));
@@ -280,7 +280,7 @@ else if ( data->rays[i].h_inter == 1) // horizontal intersection
 void put_fov(t_vars *data)
 {
     double fov = 60.0 * (M_PI / 180.0);
-    int rays_count = data->info_map.line_len*32;
+    int rays_count = WIDTH;
     if (rays_count <= 0)
         return;
     double start = normalize_angle(data->agl_p - fov / 2.0);
@@ -290,16 +290,16 @@ void put_fov(t_vars *data)
         data->rays[i].angle = normalize_angle(start + i * step);
         draw_player_direction_line(data, i, data->rays[i].angle);
         double prepdist = data->rays[i].distance * cos(data->rays[i].angle - data->agl_p);
-        double projplane = (data->info_map.line_len * 32) / (2 * tan(fov / 2));
+        double projplane = (WIDTH) / (2 * tan(fov / 2));
         double wallheight = (32/prepdist) * projplane;
         int wallhstrip = (int)wallheight;
         // printf("%d\n",wallhstrip);
-        int walltop = ((data->info_map.num_lines*32) / 2) - wallhstrip/2;
+        int walltop = ((HEIGHT) / 2) - wallhstrip/2;
         if(walltop < 0)
             walltop = 0; 
-        int wallbot = ((data->info_map.num_lines*32) / 2) + wallhstrip/2;
-        if(wallbot > data->info_map.num_lines*32)
-            wallbot = data->info_map.num_lines*32;
+        int wallbot = ((HEIGHT) / 2) + wallhstrip/2;
+        if(wallbot > HEIGHT)
+            wallbot = HEIGHT;
 			data->rays[i].dir = get_der(data,i);
         data->img_text = &data->img_arr[data->rays[i].dir];
 		double hit_x = data->player_x + data->rays[i].distance * cos(data->rays[i].angle);
@@ -313,7 +313,7 @@ void put_fov(t_vars *data)
         int tex_y;
         double step_tex = (data->img_text->h) / wallheight;
         double  data_text_pos = 0.0;
-        data_text_pos = (walltop - (data->info_map.num_lines * 32) / 2 + wallheight / 2) * step_tex;
+        data_text_pos = (walltop - (HEIGHT) / 2 + wallheight / 2) * step_tex;
         for(int y = walltop ; y < wallbot;y++)
         {
             tex_y =(int)data_text_pos;
@@ -328,17 +328,17 @@ void put_fov(t_vars *data)
 
 void draw_floor_cieling(t_vars *data)
 {
-	for (int  i = 0; i < (data->info_map.num_lines)*32/2 ; i++)
+	for (int  i = 0; i < HEIGHT/2 ; i++)
 	{
-		for (int j = 0; j < (data->info_map.line_len)*32 ; j++)
+		for (int j = 0; j < WIDTH ; j++)
 		{
 			put_pixel_to_image(j,i,data->game->ceiling_c,data);
 		}
 	}
 	
-	for (int  i = (data->info_map.num_lines)*32/2 ; i < (data->info_map.num_lines)*32 ; i++)
+	for (int  i = HEIGHT/2 ; i < HEIGHT ; i++)
 	{
-		for (int j = 0; j < (data->info_map.line_len)*32 ; j++)
+		for (int j = 0; j < WIDTH ; j++)
 		{
 			put_pixel_to_image(j,i,data->game->floor_c,data);
 		}
