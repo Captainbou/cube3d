@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mboulagh <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: zbouchra <zbouchra@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/18 17:50:32 by mboulagh          #+#    #+#             */
-/*   Updated: 2025/08/29 17:25:08 by mboulagh         ###   ########.fr       */
+/*   Updated: 2025/08/29 18:17:39 by zbouchra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -88,8 +88,11 @@ typedef struct s_vars
 }			t_vars;
 
 #define EPS 1e-6
+#define TILE 32
+#define WIDTH 1640
+#define HEIGHT 1000
 # include <libc.h>
-# include "mlx.h"
+
 
 # define MAP_C       " \n01SNWE"
 # define IS_PLAYER   "SNWE"
@@ -143,6 +146,8 @@ typedef struct s_game
 	int		fds[5];
 	int		floor[3];
 	int		color[3];
+	int floor_c;
+	int ceiling_c;
 }	t_game;
 void	*ft_memcpy(void *dst, void *src, size_t n);
 void	*ft_memset(void *b, int c, size_t len);

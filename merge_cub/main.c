@@ -332,7 +332,7 @@ void draw_floor_cieling(t_vars *data)
 	{
 		for (int j = 0; j < (data->info_map.line_len)*32 ; j++)
 		{
-			put_pixel_to_image(j,i,0x0000FF,data);
+			put_pixel_to_image(j,i,data->game->ceiling_c,data);
 		}
 	}
 	
@@ -340,7 +340,7 @@ void draw_floor_cieling(t_vars *data)
 	{
 		for (int j = 0; j < (data->info_map.line_len)*32 ; j++)
 		{
-			put_pixel_to_image(j,i,0xFF00FF,data);
+			put_pixel_to_image(j,i,data->game->floor_c,data);
 		}
 	}
 	
@@ -377,7 +377,7 @@ int main(int c, char **v)
 	vars.player_x =game.player_x;
 	vars.player_y =game.player_y;
 	vars.agl_p = game.init_angle;
-	printf("%f  %f\n",vars.agl_p,game.init_angle);
+	
 	vars.img_arr[NORTH].img = mlx_xpm_file_to_image(vars.mlx, "wall.xpm",
     &vars.img_arr[NORTH].w, &vars.img_arr[NORTH].h);
     vars.img_arr[NORTH].img_ptr = mlx_get_data_addr(vars.img_arr[NORTH].img,
