@@ -283,7 +283,7 @@ void put_fov(t_vars *data)
         data->rays[i].angle = normalize_angle(start + i * step);
         draw_player_direction_line(data, i, data->rays[i].angle);
         double prepdist = data->rays[i].distance * cos(data->rays[i].angle - data->agl_p);
-double projplane = (data->info_map.line_len * 32) / (2 * tan(fov / 2));
+        double projplane = (data->info_map.line_len * 32) / (2 * tan(fov / 2));
         double wallheight = (32/prepdist) * projplane;
         int wallhstrip = (int)wallheight;
         // printf("%d\n",wallhstrip);
