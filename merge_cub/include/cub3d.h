@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mboulagh <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: zbouchra <zbouchra@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/18 17:50:32 by mboulagh          #+#    #+#             */
-/*   Updated: 2025/08/20 18:52:21 by mboulagh         ###   ########.fr       */
+/*   Updated: 2025/08/29 16:33:39 by zbouchra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,6 +55,8 @@ typedef struct s_image
 	int bits_per_pixel;
 	int endianess;
 	int size_len;
+	int w;
+	int h;
 	char *img_ptr;
 }	t_image;
 
@@ -62,6 +64,7 @@ typedef struct s_vars
 {
 	void	*mlx;
 	void	*win;
+	void	*text;
 	double		player_x;
 	double		player_y;
 	int		index;
@@ -73,13 +76,15 @@ typedef struct s_vars
 	void	*exit;
 	int		moves;
 	t_ray	*rays;
+	t_image img_arr[4];
+	t_image *img_text;
 	t_image img;
 	double	agl_p;
 	int		collected;
 	t_map	info_map;
 	char	*num_moves;
 	int		exit_code;
-	t_game *game;
+	t_game	*game;
 }			t_vars;
 
 #define EPS 1e-6

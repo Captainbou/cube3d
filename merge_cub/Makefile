@@ -34,7 +34,7 @@ FLAGS= -fsanitize=address -g #-Wall -Werror -Wextra -Wall
 all: $(NAME)
 
 $(NAME): $(OBJ) $(LOBJ)
-	$(CC) $(FLAGS) $(OBJ) $(LOBJ)  -lmlx -framework openGL -framework cocoa -o $(NAME)
+	$(CC) $(FLAGS) $(OBJ) $(LOBJ)  -lmlx -framework openGL -framework AppKit -o $(NAME)
 
 clean:
 	rm -f $(OBJ) $(LOBJ)
