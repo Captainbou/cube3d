@@ -6,7 +6,7 @@
 /*   By: mboulagh <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/19 18:28:15 by mboulagh          #+#    #+#             */
-/*   Updated: 2025/08/29 11:20:33 by mboulagh         ###   ########.fr       */
+/*   Updated: 2025/08/30 12:27:41 by mboulagh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -90,8 +90,8 @@ int	is_valid_ext(t_game *game, char *ext, int flag_fd)
 	if (ft_strncmp(ft_strrchr(game->file, '.') + 1, ext, ft_strlen(ext)) != 0)
 		return (0);
 	game->fds[flag_fd] = open(ft_split(game->file, '\n')[0], O_RDONLY);
-	// if (!(game->fds[flag_fd] >= 0))
-	// 	puts_error(2977);
+	if (!(game->fds[flag_fd] >= 0))
+		puts_error(2977);
 
 	if (flag_fd == 1)
 		game->file_we = ft_split(game->file, '\n')[0] ;

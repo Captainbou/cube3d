@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zbouchra <zbouchra@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: mboulagh <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/18 17:50:32 by mboulagh          #+#    #+#             */
-/*   Updated: 2025/08/29 18:17:39 by zbouchra         ###   ########.fr       */
+/*   Updated: 2025/08/30 12:56:19 by mboulagh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,8 +29,29 @@ typedef struct s_map
 	int		num_lines;
 	int		line_len;
 	int		fd;
-
 }			t_map;
+
+typedef struct s_texture_vars
+{
+		double fov;
+		double start;
+		double step ;
+		double prepdist ;
+		double projplane ;
+		double wallheight;
+		double hit_x ;
+		double hit_y ;
+		double wall_x;
+		double step_tex;
+		double  data_text_pos;
+		int rays_count;
+		int wallhstrip;
+		int walltop;
+		int wallbot;
+		int tex_x;
+		int tex_y;
+		int color;
+}    t_texture_vars;
 
 typedef enum e_direction
 {
@@ -75,6 +96,7 @@ typedef struct s_vars
 	void	*collect;
 	void	*exit;
 	int		moves;
+	t_texture_vars text_info;
 	t_ray	*rays;
 	t_image img_arr[4];
 	t_image *img_text;
@@ -89,8 +111,8 @@ typedef struct s_vars
 
 #define EPS 1e-6
 #define TILE 32
-#define WIDTH 1640
-#define HEIGHT 1000
+#define WIDTH 1080
+#define HEIGHT 720
 # include <libc.h>
 
 

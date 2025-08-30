@@ -1,6 +1,6 @@
 
 #include "./include/cub3d.h"
-
+#define SPEED 10
 void    init_game_data(t_game *game, char *file)
 {
     int    i;
@@ -53,78 +53,45 @@ void init_vars(t_vars *data)
 	int j;
 	data->img.img = mlx_new_image(data->mlx,WIDTH,HEIGHT);
     	data->img.img_ptr = mlx_get_data_addr(data->img.img, &data->img.bits_per_pixel,&data->img.size_len, &data->img.endianess);
-
-	// init_paths(data);
 }
 
 
-int ft_move(int keycode, t_vars *data)
+int move_player(t_vars *d, double angle)
 {
-double speed = 10;
-    double next_x;
-	double next_y;
-	int tile_x;
-	int tile_y;
-		if (keycode == 53)
-			exit(1);
-			// wsda
-    if (keycode == 13) //'W'
-    {
-		next_x = data->player_x + cos(data->agl_p) * speed;
-		next_y = data->player_y + sin(data->agl_p) * speed;
-		tile_x = next_x / 32;
-		tile_y = next_y / 32;
-		if(data->map[tile_y][tile_x] != '1')
-		{
-			data->player_x += cos(data->agl_p) * speed;
-			data->player_y += sin(data->agl_p) * speed;
-		}
-    }
-    else if (keycode == 1) //'S'
-    {
-		next_x = data->player_x - cos(data->agl_p) * speed;
-		next_y = data->player_y - sin(data->agl_p) * speed;
-		tile_x = (int)next_x / 32;
-		tile_y = (int)next_y / 32;
-		if(data->map[tile_y][tile_x] != '1')
-		{
-        	data->player_x -= cos(data->agl_p) * speed;
-        	data->player_y -= sin(data->agl_p) * speed;
-		}
-    }
-	else if (keycode == 2) // 'D' - strafe right
+	double nx;
+	double ny;
+    int tx;
+    int ty;
+
+    nx = d->player_x + cos(angle) * SPEED;
+    ny = d->player_y + sin(angle) * SPEED;
+	tx = (int)(nx / 32);
+    ty = (int)(ny / 32);
+	if (d->map[ty][tx] != '1' && d->map[ty][tx] != ' ')
 	{
-    next_x = data->player_x + cos(data->agl_p + M_PI_2) * speed;
-    next_y = data->player_y + sin(data->agl_p + M_PI_2) * speed;
-    tile_x = (int)(next_x / 32);
-    tile_y = (int)(next_y / 32);
-    if (data->map[tile_y][tile_x] != '1')
-    {
-        data->player_x = next_x;
-        data->player_y = next_y;
-    }
+		d->player_x = nx;
+		d->player_y = ny;
 	}
-	else if (keycode == 0) // 'A' - strafe left
-	{
-    next_x = data->player_x + cos(data->agl_p - M_PI_2) * speed;
-    next_y = data->player_y + sin(data->agl_p - M_PI_2) * speed;
-    tile_x = (int)(next_x / 32);
-    tile_y = (int)(next_y / 32);
-    if (data->map[tile_y][tile_x] != '1')
-    {
-        data->player_x = next_x;
-        data->player_y = next_y;
-    }
-	}
-    else if (keycode == 123) 
-    {
-        data->agl_p =normalize_angle(data->agl_p - 0.1); 
-    }
-    else if (keycode == 124) 
-    {
-        data->agl_p =normalize_angle(data->agl_p + 0.1);
-    }
-    return 0;
+	return (0);
+}
+
+int ft_move(int key, t_vars *d)
+{
+	if (key == 53) 
+        exit(0);
+	if (key == 13) 
+        return move_player(d, d->agl_p);           // W
+	if (key == 1)  
+        return move_player(d, d->agl_p + M_PI);    // S
+	if (key == 2)  
+        return move_player(d, d->agl_p + M_PI_2);  // D
+	if (key == 0)  
+        return move_player(d, d->agl_p - M_PI_2);  // A
+	if (key == 123)
+         d->agl_p = normalize_angle(d->agl_p - 0.1);
+	if (key == 124)
+     d->agl_p = normalize_angle(d->agl_p + 0.1);
+	    return (0);
 }
 
 int put_pixel_to_image(int x,int y,int color,t_vars *data)
@@ -248,20 +215,10 @@ void draw_player_direction_line(t_vars *data, int index, double angle)
         data->rays[index].distance = vd;
         data->rays[index].h_inter = 0;
     }
-    // while(i < data->rays[index].distance)
-    // {
-    //     x = data->player_x + (cos(angle) * i);
-    //     y = data->player_y + (sin(angle) * i);
-        
-    //     if(put_pixel_to_image(x,y,0x00FF00,data))
-    //         break;
-        
-    //     i+=step_size;
-    // }
 }
 int get_der(t_vars *data,int i)
 {
-if ( data->rays[i].h_inter == 0) // vertical intersection
+if ( data->rays[i].h_inter == 0)
 {
 	if ( data->rays[i].angle > M_PI_2 &&  data->rays[i].angle < 3 * M_PI_2)
      return  WEST;   // facing left
@@ -277,52 +234,53 @@ else if ( data->rays[i].h_inter == 1) // horizontal intersection
 }
 	return ( 0);
 }
-void put_fov(t_vars *data)
+void draw_texture(t_vars *data,int i)
 {
-    double fov = 60.0 * (M_PI / 180.0);
-    int rays_count = WIDTH;
-    if (rays_count <= 0)
-        return;
-    double start = normalize_angle(data->agl_p - fov / 2.0);
-    double step = fov / (double)rays_count;
-		for (int i = 0; i < rays_count; i++)
-    {
-        data->rays[i].angle = normalize_angle(start + i * step);
-        draw_player_direction_line(data, i, data->rays[i].angle);
-        double prepdist = data->rays[i].distance * cos(data->rays[i].angle - data->agl_p);
-        double projplane = (WIDTH) / (2 * tan(fov / 2));
-        double wallheight = (32/prepdist) * projplane;
-        int wallhstrip = (int)wallheight;
-        // printf("%d\n",wallhstrip);
-        int walltop = ((HEIGHT) / 2) - wallhstrip/2;
-        if(walltop < 0)
-            walltop = 0; 
-        int wallbot = ((HEIGHT) / 2) + wallhstrip/2;
-        if(wallbot > HEIGHT)
-            wallbot = HEIGHT;
-			data->rays[i].dir = get_der(data,i);
+		data->rays[i].dir = get_der(data,i);
         data->img_text = &data->img_arr[data->rays[i].dir];
-		double hit_x = data->player_x + data->rays[i].distance * cos(data->rays[i].angle);
-		double hit_y = data->player_y + data->rays[i].distance * sin(data->rays[i].angle);
-		double wall_x;
+		data->text_info.hit_x = data->player_x + data->rays[i].distance * cos(data->rays[i].angle);
+		data->text_info.hit_y = data->player_y + data->rays[i].distance * sin(data->rays[i].angle);
         if (data->rays[i].dir == EAST || data->rays[i].dir == WEST)
-            wall_x = fmod(hit_y, 32) / 32.0;
+            data->text_info.wall_x = fmod(data->text_info.hit_y, 32) / 32.0;
         else
-            wall_x = fmod(hit_x, 32) / 32.0;
-        int tex_x = (int)(wall_x * data->img_text->w);
-        int tex_y;
-        double step_tex = (data->img_text->h) / wallheight;
-        double  data_text_pos = 0.0;
-        data_text_pos = (walltop - (HEIGHT) / 2 + wallheight / 2) * step_tex;
-        for(int y = walltop ; y < wallbot;y++)
+            data->text_info.wall_x = fmod(data->text_info.hit_x, 32) / 32.0;
+        data->text_info.tex_x = (int)(data->text_info.wall_x * data->img_text->w);
+         data->text_info.step_tex = (data->img_text->h) / data->text_info.wallheight;
+        data->text_info.data_text_pos = 0.0;
+        data->text_info.data_text_pos = (data->text_info.walltop - (HEIGHT) / 2 + data->text_info.wallheight / 2) * data->text_info.step_tex;
+        for(int y = data->text_info.walltop ; y < data->text_info.wallbot;y++)
         {
-            tex_y =(int)data_text_pos;
-            data_text_pos += step_tex ;
-            char *pos = data->img_text->img_ptr + (tex_y * data->img_text->size_len) + (tex_x *( data->img_text->bits_per_pixel / 8));
-            int color = *(unsigned int *)pos; // assuming RGBA or ARGB 32 bits
-            put_pixel_to_image(i, y, color, data);
+            data->text_info.tex_y =(int)data->text_info.data_text_pos;
+            data->text_info.data_text_pos += data->text_info.step_tex ;
+            char *pos = data->img_text->img_ptr + (data->text_info.tex_y * data->img_text->size_len) + (data->text_info.tex_x *( data->img_text->bits_per_pixel / 8));
+            data->text_info.color = *(unsigned int *)pos; // assuming RGBA or ARGB 32 bits
+            put_pixel_to_image(i, y, data->text_info.color, data);
         }
 
+}
+void put_fov(t_vars *data)
+{
+    data->text_info.fov = 60.0 * (M_PI / 180.0);
+    data->text_info.rays_count = WIDTH;
+    if (data->text_info.rays_count <= 0)
+        return;
+    data->text_info.start = normalize_angle(data->agl_p - data->text_info.fov / 2.0);
+    data->text_info.step = data->text_info.fov / (double)data->text_info.rays_count;
+	for (int i = 0; i < data->text_info.rays_count; i++)
+    {
+        data->rays[i].angle = normalize_angle(data->text_info.start + i * data->text_info.step);
+        draw_player_direction_line(data, i, data->rays[i].angle);
+         data->text_info.prepdist = data->rays[i].distance * cos(data->rays[i].angle - data->agl_p);
+        data->text_info.projplane = (WIDTH) / (2 * tan(data->text_info.fov / 2));
+        data->text_info.wallheight = (32/data->text_info.prepdist) * data->text_info.projplane;
+        data->text_info.wallhstrip = (int)data->text_info.wallheight;
+        data->text_info.walltop = ((HEIGHT) / 2) - data->text_info.wallhstrip/2;
+        if(data->text_info.walltop < 0)
+            data->text_info.walltop = 0; 
+        data->text_info.wallbot = ((HEIGHT) / 2) + data->text_info.wallhstrip/2;
+        if(data->text_info.wallbot > HEIGHT)
+            data->text_info.wallbot = HEIGHT;
+        draw_texture(data,i);
     }
 }
 
