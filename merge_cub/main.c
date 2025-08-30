@@ -1,6 +1,8 @@
 
 #include "./include/cub3d.h"
 #define SPEED 2
+
+
 void    init_game_data(t_game *game, char *file)
 {
     int    i;
@@ -75,54 +77,80 @@ int move_player(t_vars *d, double angle)
 	return (0);
 }
 
-int ft_move(int key, t_vars *d)
-{
-    static int flag;
+// int ft_move(int key, t_vars *d)
+// {
+//     static int flag;
 
-	 if(!flag)
-    {
-        flag = 1;
-	    if (key == 53) 
-            exit(0);
-	    if (key == 13) 
-            return(flag = 0 ,move_player(d, d->agl_p));           
-	    if (key == 1)  
-            return(flag = 0 ,move_player(d, d->agl_p + M_PI));    
-	    if (key == 2)  
-            return(flag = 0 ,move_player(d, d->agl_p + M_PI_2));  
-	    if (key == 0)  
-            return(flag = 0 ,move_player(d, d->agl_p - M_PI_2));  
-	    if (key == 123)
-             d->agl_p = normalize_angle(d->agl_p - 0.1);
-	    if (key == 124)
-            d->agl_p = normalize_angle(d->agl_p + 0.1);
-        flag = 0;
-    }
-	return (0);
+// 	 if(!flag)
+//     {
+//         flag = 1;
+// 	    if (key == 53) 
+//             exit(0);
+// 	    if (key == 13) 
+//             return(flag = 0 ,move_player(d, vars->agl_p));           
+// 	    if (key == 1)  
+//             return(flag = 0 ,move_player(d, vars->agl_p + M_PI));    
+// 	    if (key == 2)  
+//             return(flag = 0 ,move_player(d, vars->agl_p + M_PI_2));  
+// 	    if (key == 0)  
+//             return(flag = 0 ,move_player(d, vars->agl_p - M_PI_2));  
+// 	    if (key == 123)
+//              vars->agl_p = normalize_angle(vars->agl_p - 0.1);
+// 	    if (key == 124)
+//             vars->agl_p = normalize_angle(vars->agl_p + 0.1);
+//         flag = 0;
+//     }
+// 	return (0);
+// }
+int key_rel(int key ,t_vars *vars)
+{
+    if (key == 13)
+        vars->keys.w = 0;
+    if (key == 1)
+        vars->keys.a = 0;
+    if (key == 2)
+        vars->keys.s = 0;
+    if (key == 0)
+        vars->keys.d = 0;
+    if (key == 123)
+        vars->keys.right = 0;
+    if (key == 124)
+        vars->keys.left = 0;
+    return ( 0);
 }
-int ft_move_(int key, t_vars *d)
+int key_press(int key ,t_vars *vars)
 {
-    static int flag;
-
-    if(!flag)
-    {
-        flag = 1;
-	    if (key == 53) 
-            exit(0);
-	    if (key == 13) 
-            return(flag = 0 ,move_player(d, d->agl_p));           
-	    if (key == 1)  
-            return(flag = 0 ,move_player(d, d->agl_p + M_PI));    
-	    if (key == 2)  
-            return(flag = 0 ,move_player(d, d->agl_p + M_PI_2));  
-	    if (key == 0)  
-            return(flag = 0 ,move_player(d, d->agl_p - M_PI_2));  
-	    if (key == 123)
-             d->agl_p = normalize_angle(d->agl_p - 0.1);
-	    if (key == 124)
-            d->agl_p = normalize_angle(d->agl_p + 0.1);
-        flag = 0;
-    }
+    if (key == 13)
+        vars->keys.w = 1;
+    if (key == 1)
+        vars->keys.a = 1;
+    if (key == 2)
+        vars->keys.s = 1;
+    if (key == 0)
+        vars->keys.d = 1;
+    if (key == 123)
+        vars->keys.right = 1;
+    if (key == 124)
+        vars->keys.left = 1;
+    return 0;
+}
+int ft_move_(t_vars *vars)
+{
+    
+	// if (vars->keys. == 53) 
+    //     exit(0);
+	if (vars->keys.w == 1)
+        move_player(vars, vars->agl_p);           
+	if (vars->keys.a == 1)  
+        move_player(vars, vars->agl_p + M_PI);    
+	if (vars->keys.s == 1)  
+        move_player(vars, vars->agl_p + M_PI_2);  
+	if (vars->keys.d== 1)  
+        move_player(vars, vars->agl_p - M_PI_2);  
+	if (vars->keys.right == 1)
+         vars->agl_p = normalize_angle(vars->agl_p - 0.1);
+	if (vars->keys.left == 1)
+        vars->agl_p = normalize_angle(vars->agl_p + 0.1);
 	return (0);
 }
 
@@ -252,65 +280,67 @@ int get_der(t_vars *data,int i)
 if ( data->rays[i].h_inter == 0)
 {
 	if ( data->rays[i].angle > M_PI_2 &&  data->rays[i].angle < 3 * M_PI_2)
-     return  WEST;   // facing left
+     return  WEST;
     else
-         return  EAST;   // facing right
+         return  EAST;
 	}
-else if ( data->rays[i].h_inter == 1) // horizontal intersection
+else if ( data->rays[i].h_inter == 1)
 {
   	if ( data->rays[i].angle > 0 &&  data->rays[i].angle < M_PI)
-    	   return  NORTH;  // facing up
+    	   return  NORTH;
 	  else
-  	     return  SOUTH;  // facing down
+  	     return  SOUTH;
 }
 	return ( 0);
 }
 void draw_texture(t_vars *data,int i)
 {
-		data->rays[i].dir = get_der(data,i);
-        data->img_text = &data->img_arr[data->rays[i].dir];
-		data->text_info.hit_x = data->player_x + data->rays[i].distance * cos(data->rays[i].angle);
-		data->text_info.hit_y = data->player_y + data->rays[i].distance * sin(data->rays[i].angle);
-        if (data->rays[i].dir == EAST || data->rays[i].dir == WEST)
-            data->text_info.wall_x = fmod(data->text_info.hit_y, 32) / 32.0;
-        else
-            data->text_info.wall_x = fmod(data->text_info.hit_x, 32) / 32.0;
-        data->text_info.tex_x = (int)(data->text_info.wall_x * data->img_text->w);
-         data->text_info.step_tex = (data->img_text->h) / data->text_info.wallheight;
-        data->text_info.data_text_pos = 0.0;
-        data->text_info.data_text_pos = (data->text_info.walltop - (HEIGHT) / 2 + data->text_info.wallheight / 2) * data->text_info.step_tex;
-        for(int y = data->text_info.walltop ; y < data->text_info.wallbot;y++)
-        {
-            data->text_info.tex_y =(int)data->text_info.data_text_pos;
-            data->text_info.data_text_pos += data->text_info.step_tex ;
-            char *pos = data->img_text->img_ptr + (data->text_info.tex_y * data->img_text->size_len) + (data->text_info.tex_x *( data->img_text->bits_per_pixel / 8));
-            data->text_info.color = *(unsigned int *)pos; // assuming RGBA or ARGB 32 bits
-            put_pixel_to_image(i, y, data->text_info.color, data);
-        }
-
+	data->rays[i].dir = get_der(data,i);
+    data->img_text = &data->img_arr[data->rays[i].dir];
+	data->t_inf.hit_x = data->player_x + data->rays[i].distance * cos(data->rays[i].angle);
+	data->t_inf.hit_y = data->player_y + data->rays[i].distance * sin(data->rays[i].angle);
+    if (data->rays[i].dir == EAST || data->rays[i].dir == WEST)
+        data->t_inf.wall_x = fmod(data->t_inf.hit_y, 32) / 32.0;
+    else
+        data->t_inf.wall_x = fmod(data->t_inf.hit_x, 32) / 32.0;
+    data->t_inf.tex_x = (int)(data->t_inf.wall_x * data->img_text->w);
+     data->t_inf.step_tex = (data->img_text->h) / data->t_inf.wallheight;
+    data->t_inf.data_text_pos = 0.0;
+    data->t_inf.data_text_pos = (data->t_inf.walltop - (HEIGHT) / 2 
+    + data->t_inf.wallheight / 2) * data->t_inf.step_tex;
+    int y = data->t_inf.walltop;
+    while (y < data->t_inf.wallbot)
+    {
+        data->t_inf.tex_y =(int)data->t_inf.data_text_pos;
+        data->t_inf.data_text_pos += data->t_inf.step_tex ;
+        char *pos = data->img_text->img_ptr + (data->t_inf.tex_y * data->img_text->size_len) 
+        + (data->t_inf.tex_x *( data->img_text->bits_per_pixel / 8));
+        data->t_inf.color = *(unsigned int *)pos;
+        put_pixel_to_image(i, y++, data->t_inf.color, data);
+    }
 }
 void put_fov(t_vars *data)
 {
-    data->text_info.fov = 60.0 * (M_PI / 180.0);
-    data->text_info.rays_count = WIDTH;
-    if (data->text_info.rays_count <= 0)
+    data->t_inf.fov = 60.0 * (M_PI / 180.0);
+    data->t_inf.rays_count = WIDTH;
+    if (data->t_inf.rays_count <= 0)
         return;
-    data->text_info.start = normalize_angle(data->agl_p - data->text_info.fov / 2.0);
-    data->text_info.step = data->text_info.fov / (double)data->text_info.rays_count;
-	for (int i = 0; i < data->text_info.rays_count; i++)
+    data->t_inf.start = normalize_angle(data->agl_p - data->t_inf.fov / 2.0);
+    data->t_inf.step = data->t_inf.fov / (double)data->t_inf.rays_count;
+	for (int i = 0; i < data->t_inf.rays_count; i++)
     {
-        data->rays[i].angle = normalize_angle(data->text_info.start + i * data->text_info.step);
+        data->rays[i].angle = normalize_angle(data->t_inf.start + i * data->t_inf.step);
         draw_player_direction_line(data, i, data->rays[i].angle);
-         data->text_info.prepdist = data->rays[i].distance * cos(data->rays[i].angle - data->agl_p);
-        data->text_info.projplane = (WIDTH) / (2 * tan(data->text_info.fov / 2));
-        data->text_info.wallheight = (32/data->text_info.prepdist) * data->text_info.projplane;
-        data->text_info.wallhstrip = (int)data->text_info.wallheight;
-        data->text_info.walltop = ((HEIGHT) / 2) - data->text_info.wallhstrip/2;
-        if(data->text_info.walltop < 0)
-            data->text_info.walltop = 0; 
-        data->text_info.wallbot = ((HEIGHT) / 2) + data->text_info.wallhstrip/2;
-        if(data->text_info.wallbot > HEIGHT)
-            data->text_info.wallbot = HEIGHT;
+         data->t_inf.prepdist = data->rays[i].distance * cos(data->rays[i].angle - data->agl_p);
+        data->t_inf.projplane = (WIDTH) / (2 * tan(data->t_inf.fov / 2));
+        data->t_inf.wallheight = (32/data->t_inf.prepdist) * data->t_inf.projplane;
+        data->t_inf.wallhstrip = (int)data->t_inf.wallheight;
+        data->t_inf.walltop = ((HEIGHT) / 2) - data->t_inf.wallhstrip/2;
+        if(data->t_inf.walltop < 0)
+            data->t_inf.walltop = 0; 
+        data->t_inf.wallbot = ((HEIGHT) / 2) + data->t_inf.wallhstrip/2;
+        if(data->t_inf.wallbot > HEIGHT)
+            data->t_inf.wallbot = HEIGHT;
         draw_texture(data,i);
     }
 }
@@ -335,9 +365,11 @@ void draw_floor_cieling(t_vars *data)
 	
 }
 
+
 int hook( t_vars *data)	
 {
     draw_floor_cieling(data);
+    ft_move_(data);
 	put_fov(data);
 	mlx_put_image_to_window(data->mlx,data->win,data->img.img,0,0);
 	return (1);
@@ -348,6 +380,31 @@ int ft_close()
 	exit(0);
 	return(0);
 }
+int init_texture(t_vars *vars,char *path,int derection)
+{
+    int i;
+
+    i = 0;
+    vars->img_arr[derection].img = mlx_xpm_file_to_image(vars->mlx, path,
+    &vars->img_arr[derection].w, 
+    &vars->img_arr[derection].h);
+    if (!vars->img_arr[derection].img)
+    {
+        while(i < derection - 1)
+            mlx_destroy_image(vars->mlx,vars->img_arr[i++].img);
+    }
+    vars->img_arr[derection].img_ptr = mlx_get_data_addr(vars->img_arr[derection].img,
+    &vars->img_arr[derection].bits_per_pixel,
+    &vars->img_arr[derection].size_len,
+    &vars->img_arr[derection].endianess);
+    if (!vars->img_arr[derection].img_ptr)
+    {
+        while(i < derection)
+            mlx_destroy_image(vars->mlx,vars->img_arr[i++].img);
+    }
+    return 0;
+}
+
 
 int main(int c, char **v)
 {
@@ -366,38 +423,13 @@ int main(int c, char **v)
 	vars.player_x =game.player_x;
 	vars.player_y =game.player_y;
 	vars.agl_p = game.init_angle;
-	
-	vars.img_arr[NORTH].img = mlx_xpm_file_to_image(vars.mlx, "texture/north_texture.xpm",
-    &vars.img_arr[NORTH].w, &vars.img_arr[NORTH].h);
-    vars.img_arr[NORTH].img_ptr = mlx_get_data_addr(vars.img_arr[NORTH].img,
-    &vars.img_arr[NORTH].bits_per_pixel,
-    &vars.img_arr[NORTH].size_len,
-    &vars.img_arr[NORTH].endianess);
-
-    vars.img_arr[EAST].img = mlx_xpm_file_to_image(vars.mlx, "texture/east_texture.xpm",
-    &vars.img_arr[EAST].w, &vars.img_arr[EAST].h);
-    vars.img_arr[EAST].img_ptr = mlx_get_data_addr(vars.img_arr[EAST].img,
-    &vars.img_arr[EAST].bits_per_pixel,
-    &vars.img_arr[EAST].size_len,
-    &vars.img_arr[EAST].endianess);
-
-    vars.img_arr[SOUTH].img = mlx_xpm_file_to_image(vars.mlx, "texture/south_texture.xpm",
-        &vars.img_arr[SOUTH].w, &vars.img_arr[SOUTH].h);
-    vars.img_arr[SOUTH].img_ptr = mlx_get_data_addr(vars.img_arr[SOUTH].img,
-        &vars.img_arr[SOUTH].bits_per_pixel,
-        &vars.img_arr[SOUTH].size_len,
-        &vars.img_arr[SOUTH].endianess);
-
-    vars.img_arr[WEST].img = mlx_xpm_file_to_image(vars.mlx, "texture/west_texture.xpm",
-        &vars.img_arr[WEST].w, &vars.img_arr[WEST].h);
-    vars.img_arr[WEST].img_ptr = mlx_get_data_addr(vars.img_arr[WEST].img,
-        &vars.img_arr[WEST].bits_per_pixel,
-        &vars.img_arr[WEST].size_len,
-        &vars.img_arr[WEST].endianess);
-     
+    init_texture(&vars,game.file_ea,EAST);
+    init_texture(&vars,game.file_no,NORTH);
+    init_texture(&vars,game.file_so,SOUTH);
+    init_texture(&vars,game.file_we,WEST);     
 	mlx_put_image_to_window(vars.mlx,vars.win,vars.img.img,0,0);
-	mlx_hook(vars.win, 2, 0, ft_move, &vars);
-	mlx_hook(vars.win, 3, 0, ft_move_, &vars);
+	mlx_hook(vars.win, 3, 0, key_rel, &vars);
+	mlx_hook(vars.win, 2, 0, key_press, &vars);
 	mlx_hook(vars.win, 17, 0, ft_close, &vars);
 	mlx_loop_hook(vars.mlx, hook, &vars);
 	mlx_loop(vars.mlx);
