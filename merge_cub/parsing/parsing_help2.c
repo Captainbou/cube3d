@@ -6,7 +6,7 @@
 /*   By: zbouchra <zbouchra@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/19 18:38:33 by mboulagh          #+#    #+#             */
-/*   Updated: 2025/08/29 18:14:20 by zbouchra         ###   ########.fr       */
+/*   Updated: 2025/08/30 17:29:29 by zbouchra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,8 +69,8 @@ int	valid_map_char(t_game *game)
 		}
 		y++;
 	}
-game->init_angle = (double)(game->player_char == 'N')*(M_PI_2) 
-							+ (double)(game->player_char == 'S')*(M_PI*3/2)
+game->init_angle = (double)(game->player_char == 'N')*(M_PI*3/2) 
+							+ (double)(game->player_char == 'S')*(M_PI_2)
 							+ (double)(game->player_char == 'E')*(0)       
 							+ (double)(game->player_char == 'W')*(M_PI);  
 	return (is_wall_limit(game, player));

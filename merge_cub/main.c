@@ -1,6 +1,6 @@
 
 #include "./include/cub3d.h"
-#define SPEED 10
+#define SPEED 2
 void    init_game_data(t_game *game, char *file)
 {
     int    i;
@@ -52,7 +52,7 @@ void init_vars(t_vars *data)
 	int i = 0;
 	int j;
 	data->img.img = mlx_new_image(data->mlx,WIDTH,HEIGHT);
-    	data->img.img_ptr = mlx_get_data_addr(data->img.img, &data->img.bits_per_pixel,&data->img.size_len, &data->img.endianess);
+    data->img.img_ptr = mlx_get_data_addr(data->img.img, &data->img.bits_per_pixel,&data->img.size_len, &data->img.endianess);
 }
 
 
@@ -67,7 +67,7 @@ int move_player(t_vars *d, double angle)
     ny = d->player_y + sin(angle) * SPEED;
 	tx = (int)(nx / 32);
     ty = (int)(ny / 32);
-	if (d->map[ty][tx] != '1' && d->map[ty][tx] != ' ')
+	if (tx > 0 && tx < d->game->x && ty > 0 && ty < d->game->y && d->map[ty][tx] != '1' && d->map[ty][tx] != ' ')
 	{
 		d->player_x = nx;
 		d->player_y = ny;
@@ -77,28 +77,59 @@ int move_player(t_vars *d, double angle)
 
 int ft_move(int key, t_vars *d)
 {
-	if (key == 53) 
-        exit(0);
-	if (key == 13) 
-        return move_player(d, d->agl_p);           // W
-	if (key == 1)  
-        return move_player(d, d->agl_p + M_PI);    // S
-	if (key == 2)  
-        return move_player(d, d->agl_p + M_PI_2);  // D
-	if (key == 0)  
-        return move_player(d, d->agl_p - M_PI_2);  // A
-	if (key == 123)
-         d->agl_p = normalize_angle(d->agl_p - 0.1);
-	if (key == 124)
-     d->agl_p = normalize_angle(d->agl_p + 0.1);
-	    return (0);
+    static int flag;
+
+	 if(!flag)
+    {
+        flag = 1;
+	    if (key == 53) 
+            exit(0);
+	    if (key == 13) 
+            return(flag = 0 ,move_player(d, d->agl_p));           
+	    if (key == 1)  
+            return(flag = 0 ,move_player(d, d->agl_p + M_PI));    
+	    if (key == 2)  
+            return(flag = 0 ,move_player(d, d->agl_p + M_PI_2));  
+	    if (key == 0)  
+            return(flag = 0 ,move_player(d, d->agl_p - M_PI_2));  
+	    if (key == 123)
+             d->agl_p = normalize_angle(d->agl_p - 0.1);
+	    if (key == 124)
+            d->agl_p = normalize_angle(d->agl_p + 0.1);
+        flag = 0;
+    }
+	return (0);
+}
+int ft_move_(int key, t_vars *d)
+{
+    static int flag;
+
+    if(!flag)
+    {
+        flag = 1;
+	    if (key == 53) 
+            exit(0);
+	    if (key == 13) 
+            return(flag = 0 ,move_player(d, d->agl_p));           
+	    if (key == 1)  
+            return(flag = 0 ,move_player(d, d->agl_p + M_PI));    
+	    if (key == 2)  
+            return(flag = 0 ,move_player(d, d->agl_p + M_PI_2));  
+	    if (key == 0)  
+            return(flag = 0 ,move_player(d, d->agl_p - M_PI_2));  
+	    if (key == 123)
+             d->agl_p = normalize_angle(d->agl_p - 0.1);
+	    if (key == 124)
+            d->agl_p = normalize_angle(d->agl_p + 0.1);
+        flag = 0;
+    }
+	return (0);
 }
 
 int put_pixel_to_image(int x,int y,int color,t_vars *data)
 {
 	if(x < 0 || x > WIDTH || y < 0 || y > HEIGHT)
-			return 1;
-	
+        return 1;
 	char *pos = data->img.img_ptr + (y * data->img.size_len) + (x *( data->img.bits_per_pixel / 8));
 	*(unsigned int*)pos = color;
 	return 0;
@@ -336,28 +367,28 @@ int main(int c, char **v)
 	vars.player_y =game.player_y;
 	vars.agl_p = game.init_angle;
 	
-	vars.img_arr[NORTH].img = mlx_xpm_file_to_image(vars.mlx, "wall.xpm",
+	vars.img_arr[NORTH].img = mlx_xpm_file_to_image(vars.mlx, "texture/north_texture.xpm",
     &vars.img_arr[NORTH].w, &vars.img_arr[NORTH].h);
     vars.img_arr[NORTH].img_ptr = mlx_get_data_addr(vars.img_arr[NORTH].img,
     &vars.img_arr[NORTH].bits_per_pixel,
     &vars.img_arr[NORTH].size_len,
     &vars.img_arr[NORTH].endianess);
 
-    vars.img_arr[EAST].img = mlx_xpm_file_to_image(vars.mlx, "wall.xpm",
+    vars.img_arr[EAST].img = mlx_xpm_file_to_image(vars.mlx, "texture/east_texture.xpm",
     &vars.img_arr[EAST].w, &vars.img_arr[EAST].h);
     vars.img_arr[EAST].img_ptr = mlx_get_data_addr(vars.img_arr[EAST].img,
     &vars.img_arr[EAST].bits_per_pixel,
     &vars.img_arr[EAST].size_len,
     &vars.img_arr[EAST].endianess);
 
-    vars.img_arr[SOUTH].img = mlx_xpm_file_to_image(vars.mlx, "wall.xpm",
+    vars.img_arr[SOUTH].img = mlx_xpm_file_to_image(vars.mlx, "texture/south_texture.xpm",
         &vars.img_arr[SOUTH].w, &vars.img_arr[SOUTH].h);
     vars.img_arr[SOUTH].img_ptr = mlx_get_data_addr(vars.img_arr[SOUTH].img,
         &vars.img_arr[SOUTH].bits_per_pixel,
         &vars.img_arr[SOUTH].size_len,
         &vars.img_arr[SOUTH].endianess);
 
-    vars.img_arr[WEST].img = mlx_xpm_file_to_image(vars.mlx, "wall.xpm",
+    vars.img_arr[WEST].img = mlx_xpm_file_to_image(vars.mlx, "texture/west_texture.xpm",
         &vars.img_arr[WEST].w, &vars.img_arr[WEST].h);
     vars.img_arr[WEST].img_ptr = mlx_get_data_addr(vars.img_arr[WEST].img,
         &vars.img_arr[WEST].bits_per_pixel,
@@ -366,7 +397,7 @@ int main(int c, char **v)
      
 	mlx_put_image_to_window(vars.mlx,vars.win,vars.img.img,0,0);
 	mlx_hook(vars.win, 2, 0, ft_move, &vars);
-	mlx_hook(vars.win, 3, 0, ft_move, &vars);
+	mlx_hook(vars.win, 3, 0, ft_move_, &vars);
 	mlx_hook(vars.win, 17, 0, ft_close, &vars);
 	mlx_loop_hook(vars.mlx, hook, &vars);
 	mlx_loop(vars.mlx);
