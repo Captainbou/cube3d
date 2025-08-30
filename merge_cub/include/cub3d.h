@@ -6,7 +6,7 @@
 /*   By: mboulagh <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/18 17:50:32 by mboulagh          #+#    #+#             */
-/*   Updated: 2025/08/30 12:56:19 by mboulagh         ###   ########.fr       */
+/*   Updated: 2025/08/30 17:25:46 by mboulagh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,6 +30,16 @@ typedef struct s_map
 	int		line_len;
 	int		fd;
 }			t_map;
+
+typedef struct s_keys {
+    int w;
+    int s;
+    int a;
+    int d;
+    int left;
+    int right;
+}   t_keys;
+
 
 typedef struct s_texture_vars
 {
@@ -83,6 +93,7 @@ typedef struct s_image
 
 typedef struct s_vars
 {
+    t_keys keys;
 	void	*mlx;
 	void	*win;
 	void	*text;
@@ -96,7 +107,7 @@ typedef struct s_vars
 	void	*collect;
 	void	*exit;
 	int		moves;
-	t_texture_vars text_info;
+	t_texture_vars t_inf;
 	t_ray	*rays;
 	t_image img_arr[4];
 	t_image *img_text;
