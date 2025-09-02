@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mboulagh <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: zbouchra <zbouchra@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/18 17:50:32 by mboulagh          #+#    #+#             */
-/*   Updated: 2025/08/30 17:25:46 by mboulagh         ###   ########.fr       */
+/*   Updated: 2025/09/02 12:02:01 by zbouchra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,10 +71,17 @@ typedef enum e_direction
 	WEST
 }	t_direction;
 
+typedef struct s_cast
+{
+	double    y_intercept;
+    double    x_intercept;
+    double    y_step;
+    double    x_step;
+}	t_cast;
+
 typedef struct s_ray
 {
 	t_direction dir;
-	int v_inter;
 	int h_inter;
 	double angle;
 	double distance;

@@ -77,31 +77,7 @@ int move_player(t_vars *d, double angle)
 	return (0);
 }
 
-// int ft_move(int key, t_vars *d)
-// {
-//     static int flag;
 
-// 	 if(!flag)
-//     {
-//         flag = 1;
-// 	    if (key == 53) 
-//             exit(0);
-// 	    if (key == 13) 
-//             return(flag = 0 ,move_player(d, vars->agl_p));           
-// 	    if (key == 1)  
-//             return(flag = 0 ,move_player(d, vars->agl_p + M_PI));    
-// 	    if (key == 2)  
-//             return(flag = 0 ,move_player(d, vars->agl_p + M_PI_2));  
-// 	    if (key == 0)  
-//             return(flag = 0 ,move_player(d, vars->agl_p - M_PI_2));  
-// 	    if (key == 123)
-//              vars->agl_p = normalize_angle(vars->agl_p - 0.1);
-// 	    if (key == 124)
-//             vars->agl_p = normalize_angle(vars->agl_p + 0.1);
-//         flag = 0;
-//     }
-// 	return (0);
-// }
 int key_rel(int key ,t_vars *vars)
 {
     if (key == 13)
@@ -163,93 +139,70 @@ int put_pixel_to_image(int x,int y,int color,t_vars *data)
 	return 0;
 }
 
-double get_h_hit(t_vars *data ,int index)
+double distance_lenght(t_vars *data, t_cast r_vars)
 {
-    double angle = normalize_angle(data->rays[index].angle);
-    if (fabs(sin(angle)) < EPS)
-        return INFINITY;
+    double    next_x;
+    double    next_y;
 
-    int facing_down = (sin(angle) > 0);
-
-    double y_intercept = floor(data->player_y / 32.0) * 32.0;
-    if (facing_down)
-        y_intercept = y_intercept + 32.0;
-    else
-        y_intercept = y_intercept - 0.0001;
-
-    double tan_angle = tan(angle);
-    double x_intercept = data->player_x + (y_intercept - data->player_y) / tan_angle;
-
-    double y_step;
-    if (facing_down)
-        y_step = 32.0;
-    else
-        y_step = -32.0;
-    double x_step = y_step / tan_angle;
-
-    double next_x = x_intercept;
-    double next_y = y_intercept;
-   
-    while (1)
+    next_x = r_vars.x_intercept;
+    next_y = r_vars.y_intercept;
+    while ((int)(next_x / 32.0) > 0
+            && (int)(next_x / 32.0) <= data->info_map.line_len
+            && (int)(next_y / 32.0) > 0
+            && (int)(next_y / 32.0) <= data->info_map.num_lines
+            && (data->map[(int)(next_y / 32.0)][(int)(next_x / 32.0)] != '1'))
     {
-        int map_x = (int)floor(next_x / 32.0);
-        int map_y = (int)floor(next_y / 32.0);
-        if (map_x < 0 || map_x >= data->info_map.line_len ||
-            map_y < 0 || map_y >= data->info_map.num_lines)
-            break;
-        if (data->map[map_y][map_x] == '1')
-            break;
-        next_x = next_x + x_step;
-        next_y = next_y + y_step;
+        next_x += r_vars.x_step;
+        next_y += r_vars.y_step;
     }
+    return (sqrt((next_x - data->player_x) * (next_x - data->player_x) + (next_y - data->player_y) * (next_y - data->player_y)));
+}
 
-    double dx = next_x - data->player_x;
-    double dy = next_y - data->player_y;
-    return sqrt(dx * dx + dy * dy);
+double    get_h_hit(t_vars *data, int index)
+{
+    t_cast r_vars;
+    
+    if (fabs(sin(data->rays[index].angle)) < EPS)
+        return (INFINITY);
+    r_vars.y_intercept = floor(data->player_y / 32.0) * 32.0;
+    if (sin(data->rays[index].angle) > 0)
+    {
+        r_vars.y_intercept += 32.0;
+        r_vars.y_step = 32.0;
+    }
+    else
+    {
+        r_vars.y_intercept -= 0.0001;
+        r_vars.y_step = -32.0;
+    }
+    r_vars.x_intercept = data->player_x + (r_vars.y_intercept - data->player_y) / tan(data->rays[index].angle);
+    r_vars.x_step = r_vars.y_step / tan(data->rays[index].angle);
+    
+    return (distance_lenght(data,r_vars));
 }
 double get_v_hit(t_vars *data,int index)
 {
-    double angle = normalize_angle(data->rays[index].angle);
-    if (fabs(cos(angle)) < EPS)
+    t_cast r_vars;
+
+    if (fabs(cos(data->rays[index].angle)) < EPS)
         return INFINITY;
 
-    int facing_right = (cos(angle) > 0);
-
-    double x_intercept = floor(data->player_x / 32.0) * 32.0;
-    if (facing_right)
-        x_intercept = x_intercept + 32.0;
-    else
-        x_intercept = x_intercept - 0.0001;
-
-    double tan_angle = tan(angle);
-    double y_intercept = data->player_y + (x_intercept - data->player_x) * tan_angle;
+    r_vars.x_intercept = floor(data->player_x / 32.0) * 32.0;
 
     double x_step;
-    if (facing_right)
-        x_step = 32.0;
-    else
-        x_step = -32.0;
-    double y_step = x_step * tan_angle;
-
-    double next_x = x_intercept;
-    double next_y = y_intercept;
-
-    while (1)
+    if (cos(data->rays[index].angle) > 0)
     {
-        int map_x = (int)floor(next_x / 32.0);
-        int map_y = (int)floor(next_y / 32.0);
-        if (map_x < 0 || map_x >= data->info_map.line_len ||
-            map_y < 0 || map_y >= data->info_map.num_lines)
-            break;
-        if (!data->map[map_y] || data->map[map_y][map_x] == '1')
-            break;
-        next_x = next_x + x_step;
-        next_y = next_y + y_step;
+        r_vars.x_intercept = r_vars.x_intercept + 32.0;
+        r_vars.x_step = 32.0;
     }
-
-    double dx = next_x - data->player_x;
-    double dy = next_y - data->player_y;
-    return sqrt(dx * dx + dy * dy);
+    else
+    {
+        r_vars.x_intercept = r_vars.x_intercept - 0.0001;
+        r_vars.x_step = -32.0;
+    }
+    r_vars.y_intercept = data->player_y + (r_vars.x_intercept - data->player_x) * tan(data->rays[index].angle);
+    r_vars.y_step = r_vars.x_step * tan(data->rays[index].angle);
+    return (distance_lenght(data,r_vars));
 }
 
 
@@ -361,8 +314,7 @@ void draw_floor_cieling(t_vars *data)
 		{
 			put_pixel_to_image(j,i,data->game->floor_c,data);
 		}
-	}
-	
+	}	
 }
 
 
@@ -410,6 +362,7 @@ int main(int c, char **v)
 {
 	t_vars vars;
 	t_game	game;
+
 	if (c != 2)
 		return (0);
 	init_game_data(&game, v[1]);
