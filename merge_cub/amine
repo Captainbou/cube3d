@@ -1,0 +1,20 @@
+parsing/parsing_help2.c: Error!
+Error: TOO_FEW_TAB          (line:  72, col:   1):	Missing tabs for indent level
+Error: SPC_BFR_OPERATOR     (line:  72, col:  54):	missing space before operator
+Error: SPACE_AFTER_KW       (line:  72, col:  56):	Missing space after keyword
+Error: SPC_AFTER_OPERATOR   (line:  72, col:  60):	missing space after operator
+Error: SPC_BFR_OPERATOR     (line:  72, col:  60):	missing space before operator
+Error: SPC_AFTER_OPERATOR   (line:  72, col:  62):	missing space after operator
+Error: SPC_BFR_OPERATOR     (line:  72, col:  62):	missing space before operator
+Error: SPC_BEFORE_NL        (line:  72, col:  65):	Space before newline
+Error: TOO_MANY_TAB         (line:  73, col:   1):	Extra tabs for indent level
+Error: TOO_MANY_TAB         (line:  73, col:   1):	Extra tabs for indent level
+Error: SPC_BFR_OPERATOR     (line:  73, col:  65):	missing space before operator
+Error: TOO_MANY_TAB         (line:  74, col:   1):	Extra tabs for indent level
+Error: SPC_BFR_OPERATOR     (line:  74, col:  65):	missing space before operator
+Error: CONSECUTIVE_SPC      (line:  74, col:  69):	Two or more consecutives spaces
+Error: SPC_BEFORE_NL        (line:  74, col:  69):	Space before newline
+Error: TOO_MANY_TAB         (line:  75, col:   1):	Extra tabs for indent level
+Error: SPC_BFR_OPERATOR     (line:  75, col:  65):	missing space before operator
+Error: SPC_BEFORE_NL        (line:  75, col:  73):	Space before newline
+Error: TOO_MANY_LINES       (line:  77, col:   1):	Function has more than 25 lines

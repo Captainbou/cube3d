@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parsing_help2.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zbouchra <zbouchra@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: mboulagh <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/19 18:38:33 by mboulagh          #+#    #+#             */
-/*   Updated: 2025/08/30 17:29:29 by zbouchra         ###   ########.fr       */
+/*   Updated: 2025/08/30 20:05:51 by mboulagh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,10 +69,10 @@ int	valid_map_char(t_game *game)
 		}
 		y++;
 	}
-game->init_angle = (double)(game->player_char == 'N')*(M_PI*3/2) 
-							+ (double)(game->player_char == 'S')*(M_PI_2)
-							+ (double)(game->player_char == 'E')*(0)       
-							+ (double)(game->player_char == 'W')*(M_PI);  
+	game->init_angle = (double)(game->player_char == 'N') * (M_PI * 3.0 / 2.0)
+		+ (double)(game->player_char == 'S') * (M_PI_2)
+		+ (double)(game->player_char == 'E') * 0.0
+		+ (double)(game->player_char == 'W') * M_PI;
 	return (is_wall_limit(game, player));
 }
 

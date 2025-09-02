@@ -6,62 +6,80 @@
 /*   By: zbouchra <zbouchra@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/18 17:50:32 by mboulagh          #+#    #+#             */
-/*   Updated: 2025/09/02 12:02:01 by zbouchra         ###   ########.fr       */
+/*   Updated: 2025/09/02 13:04:45 by zbouchra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef CUB3D_H
 # define CUB3D_H
 
-#include <mlx.h>
-#include <math.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <unistd.h>
-#include <fcntl.h>
-#include <sys/time.h>
-#include <string.h>
+# include <mlx.h>
+# include <math.h>
+# include <stdio.h>
+# include <stdlib.h>
+# include <unistd.h>
+# include <fcntl.h>
+# include <sys/time.h>
+# include <string.h>
 # include <sys/errno.h>
-typedef struct s_game t_game;
+# include <libc.h>
+
+# define SPEED      10
+# define EPS        1e-6
+# define TILE       32
+# define WIDTH      1080
+# define HEIGHT     720
+# define MAP_C      " \n01SNWE"
+# define IS_PLAYER  "SNWE"
+# define MAP_FD     0
+# define NO         1
+# define SO         2
+# define WE         3
+# define EA         4
+# define F          5
+# define C          6
+
+typedef struct s_game	t_game;
+
 typedef struct s_map
 {
-	int		count_c;
-	int		num_lines;
-	int		line_len;
-	int		fd;
-}			t_map;
+	int	count_c;
+	int	num_lines;
+	int	line_len;
+	int	fd;
+}	t_map;
 
-typedef struct s_keys {
-    int w;
-    int s;
-    int a;
-    int d;
-    int left;
-    int right;
-}   t_keys;
-
+typedef struct s_keys
+{
+	int	w;
+	int	s;
+	int	a;
+	int	d;
+	int	left;
+	int	right;
+}	t_keys;
 
 typedef struct s_texture_vars
 {
-		double fov;
-		double start;
-		double step ;
-		double prepdist ;
-		double projplane ;
-		double wallheight;
-		double hit_x ;
-		double hit_y ;
-		double wall_x;
-		double step_tex;
-		double  data_text_pos;
-		int rays_count;
-		int wallhstrip;
-		int walltop;
-		int wallbot;
-		int tex_x;
-		int tex_y;
-		int color;
-}    t_texture_vars;
+	double	fov;
+	double	start;
+	double	step;
+	double	prepdist;
+	double	projplane;
+	double	wallheight;
+	double	hit_x;
+	double	hit_y;
+	double	wall_x;
+	double	step_tex;
+	double	data_text_pos;
+	int		rays_count;
+	int		wallhstrip;
+	int		walltop;
+	int		wallbot;
+	int		tex_x;
+	int		tex_y;
+	int		color;
+}	t_texture_vars;
 
 typedef enum e_direction
 {
@@ -87,67 +105,50 @@ typedef struct s_ray
 	double distance;
 }	t_ray;
 
-typedef struct s_image 
+typedef struct s_image
 {
-	void *img;
-	int bits_per_pixel;
-	int endianess;
-	int size_len;
-	int w;
-	int h;
-	char *img_ptr;
+	void	*img;
+	int		bits_per_pixel;
+	int		endianess;
+	int		size_len;
+	int		w;
+	int		h;
+	char	*img_ptr;
 }	t_image;
 
 typedef struct s_vars
 {
-    t_keys keys;
-	void	*mlx;
-	void	*win;
-	void	*text;
-	double		player_x;
-	double		player_y;
-	int		index;
-	void	*sprite;
-	char	**map;
-	char	**visited;
-	void	*walls;
-	void	*collect;
-	void	*exit;
-	int		moves;
-	t_texture_vars t_inf;
-	t_ray	*rays;
-	t_image img_arr[4];
-	t_image *img_text;
-	t_image img;
-	double	agl_p;
-	int		collected;
-	t_map	info_map;
-	char	*num_moves;
-	int		exit_code;
-	t_game	*game;
-}			t_vars;
-
-#define EPS 1e-6
-#define TILE 32
-#define WIDTH 1080
-#define HEIGHT 720
-# include <libc.h>
-
-
-# define MAP_C       " \n01SNWE"
-# define IS_PLAYER   "SNWE"
-# define MAP_FD      0
-# define NO          1
-# define SO          2
-# define WE          3
-# define EA          4
-# define F           5
-# define C           6
+	t_keys			keys;
+	void			*mlx;
+	void			*win;
+	void			*text;
+	double			player_x;
+	double			player_y;
+	int				index;
+	void			*sprite;
+	char			**map;
+	char			**visited;
+	void			*walls;
+	void			*collect;
+	void			*exit;
+	int				moves;
+	t_texture_vars	t_inf;
+	t_ray			*rays;
+	t_image			img_arr[4];
+	t_image			*img_text;
+	t_image			img;
+	double			agl_p;
+	int				collected;
+	t_map			info_map;
+	char			*num_moves;
+	int				exit_code;
+	t_game			*game;
+}	t_vars;
 
 typedef struct s_malloc
 {
-	void				*ptr;
-	struct s_malloc		*next;
+	void			*ptr;
+	struct s_malloc	*next;
 }	t_malloc;
 
 void	*ft_malloc(size_t size);
@@ -159,9 +160,9 @@ typedef struct s_game
 	char	**new_map_2d;
 	char	*map_1d;
 	int		x;
-	char		player_char;
+	char	player_char;
 	int		player;
-	double 	init_angle;
+	double	init_angle;
 	int		player_x;
 	int		player_y;
 	int		y;
@@ -186,9 +187,10 @@ typedef struct s_game
 	int		fds[5];
 	int		floor[3];
 	int		color[3];
-	int floor_c;
-	int ceiling_c;
+	int		floor_c;
+	int		ceiling_c;
 }	t_game;
+
 void	*ft_memcpy(void *dst, void *src, size_t n);
 void	*ft_memset(void *b, int c, size_t len);
 int		ft_atoi(char *str);

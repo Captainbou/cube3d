@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parsing_help1.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zbouchra <zbouchra@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: mboulagh <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/19 18:36:49 by mboulagh          #+#    #+#             */
-/*   Updated: 2025/08/29 17:51:10 by zbouchra         ###   ########.fr       */
+/*   Updated: 2025/08/30 20:01:08 by mboulagh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,14 +42,14 @@ void	help_color(t_game *game, int arg, char **args)
 		game->floor[0] = atoi(args[0]);
 		game->floor[1] = atoi(args[1]);
 		game->floor[2] = atoi(args[2]);
-		game->floor_c = (game->floor[0] << 16)|(game->floor[1] << 8)|(game->floor[2]);
+		game->floor_c = (game->floor[0] << 16) | (game->floor[1] << 8) | (game->floor[2]);
 	}
 	else if (arg == C)
 	{
 		game->color[0] = atoi(args[0]);
 		game->color[1] = atoi(args[1]);
 		game->color[2] = atoi(args[2]);
-		game->ceiling_c = (game->color[0] << 16)|(game->color[1] << 8)|(game->color[2]);
+		game->ceiling_c = (game->color[0] << 16) | (game->color[1] << 8) | (game->color[2]);
 	}
 	while (i < 3 && 0)
 	{

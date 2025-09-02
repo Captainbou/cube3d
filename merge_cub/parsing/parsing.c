@@ -6,7 +6,7 @@
 /*   By: mboulagh <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/19 18:28:15 by mboulagh          #+#    #+#             */
-/*   Updated: 2025/08/30 12:27:41 by mboulagh         ###   ########.fr       */
+/*   Updated: 2025/08/30 19:59:20 by mboulagh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -92,16 +92,14 @@ int	is_valid_ext(t_game *game, char *ext, int flag_fd)
 	game->fds[flag_fd] = open(ft_split(game->file, '\n')[0], O_RDONLY);
 	if (!(game->fds[flag_fd] >= 0))
 		puts_error(2977);
-
 	if (flag_fd == 1)
-		game->file_we = ft_split(game->file, '\n')[0] ;
+		game->file_we = ft_split(game->file, '\n')[0];
 	else if (flag_fd == 2)
-		game->file_so = ft_split(game->file, '\n')[0] ;
+		game->file_so = ft_split(game->file, '\n')[0];
 	else if (flag_fd == 3)
-		game->file_no = ft_split(game->file, '\n')[0] ;
+		game->file_no = ft_split(game->file, '\n')[0];
 	else if (flag_fd == 4)
-		game->file_ea = ft_split(game->file, '\n')[0] ;
-		
+		game->file_ea = ft_split(game->file, '\n')[0];
 	return (game->fds[flag_fd] >= 0);
 }
 
