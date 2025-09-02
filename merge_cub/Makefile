@@ -1,16 +1,16 @@
 NAME=cub
 
-LSRC=libft/ft_atoi.c \
-       libft/ft_bzero.c \
-       libft/ft_calloc.c \
-       libft/ft_memcpy.c \
-       libft/ft_memset.c \
-       libft/ft_split.c \
-       libft/ft_strncmp.c \
-       libft/ft_strrchr.c \
-       libft/ft_substr.c \
-       libft/get_next_line.c \
-       libft/get_next_line_utils.c
+LSRC=utils/ft_atoi.c \
+       utils/ft_bzero.c \
+       utils/ft_calloc.c \
+       utils/ft_memcpy.c \
+       utils/ft_memset.c \
+       utils/ft_split.c \
+       utils/ft_strncmp.c \
+       utils/ft_strrchr.c \
+       utils/ft_substr.c \
+       utils/get_next_line.c \
+       utils/get_next_line_utils.c
 SRC= main.c \
      parsing/parsing.c \
      parsing/parsing_help1.c \

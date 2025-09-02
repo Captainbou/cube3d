@@ -6,7 +6,7 @@
 /*   By: zbouchra <zbouchra@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/18 17:50:32 by mboulagh          #+#    #+#             */
-/*   Updated: 2025/09/02 13:04:45 by zbouchra         ###   ########.fr       */
+/*   Updated: 2025/09/02 18:42:23 by zbouchra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,8 +23,9 @@
 # include <string.h>
 # include <sys/errno.h>
 # include <libc.h>
+// # include "../libft/libft.h"	
 
-# define SPEED      10
+# define SPEED      3
 # define EPS        1e-6
 # define TILE       32
 # define WIDTH      1080
@@ -121,26 +122,17 @@ typedef struct s_vars
 	t_keys			keys;
 	void			*mlx;
 	void			*win;
-	void			*text;
 	double			player_x;
 	double			player_y;
 	int				index;
-	void			*sprite;
 	char			**map;
-	char			**visited;
-	void			*walls;
-	void			*collect;
-	void			*exit;
-	int				moves;
 	t_texture_vars	t_inf;
 	t_ray			*rays;
 	t_image			img_arr[4];
 	t_image			*img_text;
 	t_image			img;
 	double			agl_p;
-	int				collected;
 	t_map			info_map;
-	char			*num_moves;
 	int				exit_code;
 	t_game			*game;
 }	t_vars;
@@ -191,21 +183,21 @@ typedef struct s_game
 	int		ceiling_c;
 }	t_game;
 
-void	*ft_memcpy(void *dst, void *src, size_t n);
-void	*ft_memset(void *b, int c, size_t len);
-int		ft_atoi(char *str);
-void	ft_bzero(void *s, size_t n);
-void	*ft_calloc(size_t count, size_t size);
-char	**ft_split(char *s, char c);
-int		ft_strncmp(char *s1, char *s2, size_t n);
-char	*ft_strrchr(char *str, int c);
-char	*ft_substr(char *s, unsigned int start, size_t len);
-char	*ft_strjoin(char *s1, char *s2);
-int		ft_strlen(char *s);
-char	*ft_strchr(char *str, char c);
-char	*ft_strdup(char *s1);
-char	*get_next_line(int fd);
-size_t	ft_strlcpy(char *dst, char *src, size_t n);
+void    *ft_memcpy(void *dst, void *src, size_t n);
+void    *ft_memset(void *b, int c, size_t len);
+int        ft_atoi(char *str);
+void    ft_bzero(void *s, size_t n);
+void    *ft_calloc(size_t count, size_t size);
+char    **ft_split(char *s, char c);
+int        ft_strncmp(char *s1, char *s2, size_t n);
+char    *ft_strrchr(char *str, int c);
+char    *ft_substr(char *s, unsigned int start, size_t len);
+char    *ft_strjoin(char *s1, char *s2);
+int        ft_strlen(char *s);
+char    *ft_strchr(char *str, char c);
+char    *ft_strdup(char *s1);
+char    *get_next_line(int fd);
+size_t    ft_strlcpy(char *dst, char *src, size_t n);
 int		parsing(t_game *game);
 void	get_max_len(t_game *game);
 int		get_new_map(t_game *game);
