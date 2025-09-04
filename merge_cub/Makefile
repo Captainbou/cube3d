@@ -11,7 +11,7 @@ LSRC=utils/ft_atoi.c \
        utils/ft_substr.c \
        utils/get_next_line.c \
        utils/get_next_line_utils.c
-SRC= main.c \
+SRC= excution/cub.c excution/inti.c excution/mouvement.c excution/ray_data.c excution/utils.c \
      parsing/parsing.c \
      parsing/parsing_help1.c \
      parsing/parsing_help2.c \

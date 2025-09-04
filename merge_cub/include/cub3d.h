@@ -6,7 +6,7 @@
 /*   By: zbouchra <zbouchra@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/18 17:50:32 by mboulagh          #+#    #+#             */
-/*   Updated: 2025/09/04 17:19:46 by zbouchra         ###   ########.fr       */
+/*   Updated: 2025/09/04 17:58:16 by zbouchra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -213,5 +213,21 @@ void	help_color(t_game *game, int arg, char **args);
 int		is_valid_color(t_game *game, int arg);
 void	print_grid(char **grid);
 int		is_valid_ext(t_game *game, char *ext, int flag_fd);
+int ft_close(t_vars *data);
+double normalize_angle(double angle);
+double distance_lenght(t_vars *data, t_cast r_vars);
+double    get_h_hit(t_vars *data, int index);
+double get_v_hit(t_vars *data,int index);
+void get_ray_distance(t_vars *data, int index);
+int get_der(t_vars *data,int i);
+int move_player(t_vars *d, double angle);
+int key_rel(int key ,t_vars *vars);
+int key_press(int key ,t_vars *vars);
+int ft_move_(t_vars *vars);
+void    init_game_data(t_game *game, char *file);
+void init_vars(t_vars *data);
+int init_texture(t_vars *vars,char *path,int dir);
+int put_pixel_to_image(int x,int y,int color,t_vars *data);
+
 
 #endif
