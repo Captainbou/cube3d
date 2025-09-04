@@ -6,7 +6,7 @@
 /*   By: zbouchra <zbouchra@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/18 17:50:32 by mboulagh          #+#    #+#             */
-/*   Updated: 2025/09/04 18:09:45 by zbouchra         ###   ########.fr       */
+/*   Updated: 2025/09/04 19:56:48 by zbouchra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -121,6 +121,7 @@ typedef struct s_vars
 {
 	t_keys			keys;
 	void			*mlx;
+	int				mouse_pos;
 	void			*win;
 	double			player_x;
 	double			player_y;

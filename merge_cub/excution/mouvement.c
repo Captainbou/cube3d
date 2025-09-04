@@ -17,7 +17,9 @@ int move_player(t_vars *d, double angle)
         ty = (int)((ny + 5)/ TILE);
     else
         ty = (int)((ny - 5)/ TILE);
-	if (tx > 0 && tx < d->game->x && ty > 0 && ty < d->game->y && d->map[(int)d->player_y/TILE][tx] != '1' && d->map[(int)d->player_y/TILE][tx] != ' ' && d->map[ty][(int)d->player_x/TILE] != '1' && d->map[ty][(int)d->player_x/TILE] != ' ')
+	if (tx > 0 && tx < d->game->x && ty > 0 && ty < d->game->y && d->map[(int)d->player_y/TILE][tx] != '1' 
+        && d->map[(int)d->player_y/TILE][tx] != ' ' && d->map[ty][(int)d->player_x/TILE] != '1' 
+        && d->map[ty][(int)d->player_x/TILE] != ' ')
 	{
 		d->player_x = nx;
 		d->player_y = ny;

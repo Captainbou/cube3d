@@ -24,9 +24,7 @@ void    init_game_data(t_game *game, char *file)
 
 void init_vars(t_vars *data)
 {
-	data->index = 0;
-	data->exit_code = 0;
-	data->agl_p = 0;
+    data->mouse_pos = WIDTH/2;
 	data->mlx = mlx_init();
 	data->rays = malloc(sizeof(t_ray) * WIDTH);
     if(data->mlx)

@@ -88,6 +88,28 @@ int hook( t_vars *data)
 	return (1);
 }
 
+int mouse_mouvement(int x,int y,t_vars *data)
+{
+    static int f;
+    if(x == data->mouse_pos && f == 0)
+        data->agl_p += 0.02;
+    else if(x == data->mouse_pos && f == 1)
+        data->agl_p -= 0.02;
+    else if(abs(x - data->mouse_pos ) < 7)
+        return(0);
+    if( x > data->mouse_pos)
+        data->agl_p += 0.02;
+    else if (x < data->mouse_pos)
+        data->agl_p -= 0.02;
+    data->mouse_pos = x;
+    if(x > WIDTH/2)
+        f = 0;
+    else
+        f = 1;
+    printf("%d ,, %d \n", x ,y);
+    return(0);
+}
+
 int main(int c, char **v)
 {
 	t_vars vars;
@@ -111,6 +133,8 @@ int main(int c, char **v)
 	vars.player_y =game.player_y;
 	vars.agl_p = game.init_angle;
 	mlx_hook(vars.win, 3, 0, key_rel, &vars);
+	mlx_hook(vars.win, 6,(1L<<17), mouse_mouvement, &vars);
+    // mlx_hook(vars.win,8,0,mouse_mouvement,&vars);
 	mlx_hook(vars.win, 2, 0, key_press, &vars);
 	mlx_hook(vars.win, 17, 0, ft_close, &vars);
 	mlx_loop_hook(vars.mlx, hook, &vars);
