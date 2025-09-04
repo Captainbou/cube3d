@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parsing_help2.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mboulagh <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: zbouchra <zbouchra@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/19 18:38:33 by mboulagh          #+#    #+#             */
-/*   Updated: 2025/08/30 20:05:51 by mboulagh         ###   ########.fr       */
+/*   Updated: 2025/09/04 17:38:54 by zbouchra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,11 +54,11 @@ int	valid_map_char(t_game *game)
 		x = 1;
 		while (x < game->x + 1)
 		{
-			if (!strchr(MAP_C, game->new_map_2d[y][x])
-				|| (strchr(IS_PLAYER, game->new_map_2d[y][x])
+			if (!ft_strchr(MAP_C, game->new_map_2d[y][x])
+				|| (ft_strchr(IS_PLAYER, game->new_map_2d[y][x])
 				&& player > 1))
 				puts_error(30);
-			if (strchr(IS_PLAYER, game->new_map_2d[y][x]))
+			if (ft_strchr(IS_PLAYER, game->new_map_2d[y][x]))
 			{
 				player++;
 				game->player_char = game->new_map_2d[y][x];

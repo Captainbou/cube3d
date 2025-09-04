@@ -6,7 +6,7 @@
 /*   By: zbouchra <zbouchra@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/18 17:50:32 by mboulagh          #+#    #+#             */
-/*   Updated: 2025/09/02 18:42:23 by zbouchra         ###   ########.fr       */
+/*   Updated: 2025/09/04 17:19:46 by zbouchra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -134,6 +134,7 @@ typedef struct s_vars
 	double			agl_p;
 	t_map			info_map;
 	int				exit_code;
+	int				clean_flag;
 	t_game			*game;
 }	t_vars;
 

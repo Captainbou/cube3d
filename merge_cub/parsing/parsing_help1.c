@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parsing_help1.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mboulagh <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: zbouchra <zbouchra@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/19 18:36:49 by mboulagh          #+#    #+#             */
-/*   Updated: 2025/08/30 20:01:08 by mboulagh         ###   ########.fr       */
+/*   Updated: 2025/09/04 17:38:25 by zbouchra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,16 +39,16 @@ void	help_color(t_game *game, int arg, char **args)
 	i = 0;
 	if (arg == F)
 	{
-		game->floor[0] = atoi(args[0]);
-		game->floor[1] = atoi(args[1]);
-		game->floor[2] = atoi(args[2]);
+		game->floor[0] = ft_atoi(args[0]);
+		game->floor[1] = ft_atoi(args[1]);
+		game->floor[2] = ft_atoi(args[2]);
 		game->floor_c = (game->floor[0] << 16) | (game->floor[1] << 8) | (game->floor[2]);
 	}
 	else if (arg == C)
 	{
-		game->color[0] = atoi(args[0]);
-		game->color[1] = atoi(args[1]);
-		game->color[2] = atoi(args[2]);
+		game->color[0] = ft_atoi(args[0]);
+		game->color[1] = ft_atoi(args[1]);
+		game->color[2] = ft_atoi(args[2]);
 		game->ceiling_c = (game->color[0] << 16) | (game->color[1] << 8) | (game->color[2]);
 	}
 	while (i < 3 && 0)
@@ -120,7 +120,7 @@ int	get_new_map(t_game *game)
 	while (i < game->y + 2)
 	{
 		game->new_map_2d[i] = ft_calloc(game->x + 3, 1);
-		memset(game->new_map_2d[i], ' ', game->x + 2);
+		ft_memset(game->new_map_2d[i], ' ', game->x + 2);
 		i++;
 	}
 	game->new_map_2d[i] = NULL;
@@ -128,7 +128,7 @@ int	get_new_map(t_game *game)
 	j = 1;
 	while (game->map_2d && game->map_2d[i])
 	{
-		memcpy(game->new_map_2d[j] + 1,
+		ft_memcpy(game->new_map_2d[j] + 1,
 			game->map_2d[i], ft_strlen(game->map_2d[i]));
 		i++;
 		j++;

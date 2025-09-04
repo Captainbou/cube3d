@@ -25,12 +25,16 @@ void    init_game_data(t_game *game, char *file)
 
 int ft_close(t_vars *data)
 {
-	mlx_destroy_window(data->mlx,data->win);
-    mlx_destroy_image(data->mlx,data->img_arr[0].img);
-    mlx_destroy_image(data->mlx,data->img_arr[1].img);
-    mlx_destroy_image(data->mlx,data->img_arr[2].img);
-    mlx_destroy_image(data->mlx,data->img_arr[3].img);
-    mlx_destroy_image(data->mlx,data->img.img);
+    if(data->win)
+	    mlx_destroy_window(data->mlx,data->win);
+    if(data->clean_flag)
+    {
+        mlx_destroy_image(data->mlx,data->img_arr[0].img);
+        mlx_destroy_image(data->mlx,data->img_arr[1].img);
+        mlx_destroy_image(data->mlx,data->img_arr[2].img);
+        mlx_destroy_image(data->mlx,data->img_arr[3].img);
+        mlx_destroy_image(data->mlx,data->img.img);
+    }
     free(data->map);
     free(data->rays);
     exit(data->exit_code);
@@ -51,12 +55,15 @@ void init_vars(t_vars *data)
 	data->exit_code = 0;
 	data->agl_p = 0;
 	data->mlx = mlx_init();
-	data->win = mlx_new_window(data->mlx, WIDTH,
-							   HEIGHT, "cub3d");
 	data->rays = malloc(sizeof(t_ray) * WIDTH);
-	
-	data->img.img = mlx_new_image(data->mlx,WIDTH,HEIGHT);
-    data->img.img_ptr = mlx_get_data_addr(data->img.img, &data->img.bits_per_pixel,&data->img.size_len, &data->img.endianess);
+    if(data->mlx)
+    {
+        data->win = mlx_new_window(data->mlx, WIDTH,
+                    HEIGHT, "cub3d");
+        data->img.img = mlx_new_image(data->mlx,WIDTH,HEIGHT);
+        if(data->img.img)
+            data->img.img_ptr = mlx_get_data_addr(data->img.img, &data->img.bits_per_pixel,&data->img.size_len, &data->img.endianess);
+    }
     if(!data->mlx || !data->win || !data->rays || ! data->img.img || !data->img.img_ptr)
     {
         data->exit_code = 1;
@@ -104,6 +111,8 @@ int key_rel(int key ,t_vars *vars)
 }
 int key_press(int key ,t_vars *vars)
 {
+	if (key == 53) 
+        ft_close(vars);
     if (key == 13)
         vars->keys.w = 1;
     if (key == 1)
@@ -121,8 +130,6 @@ int key_press(int key ,t_vars *vars)
 int ft_move_(t_vars *vars)
 {
     
-	// if (vars->keys. == 53) 
-    //     exit(0);
 	if (vars->keys.w == 1)
         move_player(vars, vars->agl_p);           
 	if (vars->keys.a == 1)  
@@ -132,9 +139,9 @@ int ft_move_(t_vars *vars)
 	if (vars->keys.d== 1)  
         move_player(vars, vars->agl_p - M_PI_2);  
 	if (vars->keys.right == 1)
-         vars->agl_p = normalize_angle(vars->agl_p - 0.1);
+         vars->agl_p = normalize_angle(vars->agl_p - 0.03);
 	if (vars->keys.left == 1)
-        vars->agl_p = normalize_angle(vars->agl_p + 0.1);
+        vars->agl_p = normalize_angle(vars->agl_p + 0.03);
 	return (0);
 }
 
@@ -273,13 +280,13 @@ void draw_texture(t_vars *data,int i)
 }
 void put_fov(t_vars *data)
 {
+    int i;
+
+    i = 0;
     data->t_inf.fov = 60 * (M_PI / 180);
-    data->t_inf.rays_count = WIDTH;
-    if (data->t_inf.rays_count <= 0)
-        return;
     data->t_inf.start = data->agl_p - data->t_inf.fov / 2;
-    data->t_inf.step = data->t_inf.fov / (double)data->t_inf.rays_count;
-	for (int i = 0; i < data->t_inf.rays_count; i++)
+    data->t_inf.step = data->t_inf.fov / WIDTH;
+	while (i < WIDTH)
     {
         data->rays[i].angle = normalize_angle(data->t_inf.start + i * data->t_inf.step);
         get_ray_distance(data, i);
@@ -293,27 +300,36 @@ void put_fov(t_vars *data)
         data->t_inf.wallbot = ((HEIGHT) / 2) + data->t_inf.wallhstrip/2;
         if(data->t_inf.wallbot > HEIGHT)
             data->t_inf.wallbot = HEIGHT;
-        draw_texture(data,i);
+        draw_texture(data,i++);
     }
 }
 
 void draw_floor_cieling(t_vars *data)
 {
-	for (int  i = 0; i < HEIGHT/2 ; i++)
-	{
-		for (int j = 0; j < WIDTH ; j++)
-		{
-			put_pixel_to_image(j,i,data->game->ceiling_c,data);
-		}
-	}
-	
-	for (int  i = HEIGHT/2 ; i < HEIGHT ; i++)
-	{
-		for (int j = 0; j < WIDTH ; j++)
-		{
-			put_pixel_to_image(j,i,data->game->floor_c,data);
-		}
-	}	
+    int i;
+    int j;
+
+    i = 0;
+    while(i < HEIGHT/2)
+    {
+        j = 0;
+        while (j < WIDTH)
+        {
+            put_pixel_to_image(j,i,data->game->ceiling_c,data);
+            j++;
+        }
+        i++;
+    }
+    while(i < HEIGHT)
+    {
+        j = 0;
+        while (j < WIDTH)
+        {
+            put_pixel_to_image(j,i,data->game->floor_c,data);
+            j++;
+        }
+        i++;
+    }
 }
 
 
@@ -327,28 +343,34 @@ int hook( t_vars *data)
 }
 
 
-int init_texture(t_vars *vars,char *path,int derection)
+int init_texture(t_vars *vars,char *path,int dir)
 {
     int i;
 
     i = 0;
-    vars->img_arr[derection].img = mlx_xpm_file_to_image(vars->mlx, path,
-    &vars->img_arr[derection].w, 
-    &vars->img_arr[derection].h);
-    if (!vars->img_arr[derection].img)
+    vars->img_arr[dir].img = mlx_xpm_file_to_image(vars->mlx, path,
+    &vars->img_arr[dir].w, 
+    &vars->img_arr[dir].h);
+    if (!vars->img_arr[dir].img)
     {
-        while(i < derection - 1)
+        while(i < dir - 1)
             mlx_destroy_image(vars->mlx,vars->img_arr[i++].img);
+        vars->exit_code = 1;
+        ft_close(vars);
     }
-    vars->img_arr[derection].img_ptr = mlx_get_data_addr(vars->img_arr[derection].img,
-    &vars->img_arr[derection].bits_per_pixel,
-    &vars->img_arr[derection].size_len,
-    &vars->img_arr[derection].endianess);
-    if (!vars->img_arr[derection].img_ptr)
+    vars->img_arr[dir].img_ptr = mlx_get_data_addr(vars->img_arr[dir].img,
+    &vars->img_arr[dir].bits_per_pixel,
+    &vars->img_arr[dir].size_len,
+    &vars->img_arr[dir].endianess);
+    if (!vars->img_arr[dir].img_ptr)
     {
-        while(i < derection)
+        while(i < dir)
             mlx_destroy_image(vars->mlx,vars->img_arr[i++].img);
+        vars->exit_code = 1;
+        ft_close(vars);
     }
+    if(dir == WEST)
+        vars->clean_flag = 1;
     return 0;
 }
 
