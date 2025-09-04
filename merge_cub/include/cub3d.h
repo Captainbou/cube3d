@@ -6,7 +6,7 @@
 /*   By: zbouchra <zbouchra@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/18 17:50:32 by mboulagh          #+#    #+#             */
-/*   Updated: 2025/09/04 17:58:16 by zbouchra         ###   ########.fr       */
+/*   Updated: 2025/09/04 18:09:45 by zbouchra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@
 # include <libc.h>
 // # include "../libft/libft.h"	
 
-# define SPEED      3
+# define SPEED      2
 # define EPS        1e-6
 # define TILE       32
 # define WIDTH      1080
