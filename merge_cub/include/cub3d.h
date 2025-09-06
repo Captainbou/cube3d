@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zbouchra <zbouchra@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: mboulagh <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/18 17:50:32 by mboulagh          #+#    #+#             */
-/*   Updated: 2025/09/04 19:56:48 by zbouchra         ###   ########.fr       */
+/*   Updated: 2025/09/05 15:54:06 by mboulagh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,6 @@
 # include <string.h>
 # include <sys/errno.h>
 # include <libc.h>
-// # include "../libft/libft.h"	
 
 # define SPEED      2
 # define EPS        1e-6
@@ -58,6 +57,7 @@ typedef struct s_keys
 	int	d;
 	int	left;
 	int	right;
+	int space;
 }	t_keys;
 
 typedef struct s_texture_vars
@@ -130,6 +130,8 @@ typedef struct s_vars
 	t_texture_vars	t_inf;
 	t_ray			*rays;
 	t_image			img_arr[4];
+	t_image			an_arr[6];
+	
 	t_image			*img_text;
 	t_image			img;
 	double			agl_p;

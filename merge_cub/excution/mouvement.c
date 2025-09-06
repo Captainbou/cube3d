@@ -30,6 +30,8 @@ int move_player(t_vars *d, double angle)
 
 int key_rel(int key ,t_vars *vars)
 {
+    if (key == 49)
+        vars->keys.space = 0;
     if (key == 13)
         vars->keys.w = 0;
     if (key == 1)
@@ -48,6 +50,8 @@ int key_press(int key ,t_vars *vars)
 {
 	if (key == 53) 
         ft_close(vars);
+    if (key == 49)
+    vars->keys.space = 1;
     if (key == 13)
         vars->keys.w = 1;
     if (key == 1)
@@ -78,4 +82,4 @@ int ft_move_(t_vars *vars)
 	if (vars->keys.left == 1)
         vars->agl_p = normalize_angle(vars->agl_p + 0.03);
 	return (0);
-}
+} 

@@ -79,14 +79,49 @@ void draw_floor_cieling(t_vars *data)
     }
 }
 
-int hook( t_vars *data)	
+int hook(t_vars *data)	
 {
+    static int frame = 0;
+    static int tick = 0;
+    static int viseted = 0;
+
     draw_floor_cieling(data);
     ft_move_(data);
-	put_fov(data);
-	mlx_put_image_to_window(data->mlx,data->win,data->img.img,0,0);
-	return (1);
+    put_fov(data);
+    mlx_put_image_to_window(data->mlx, data->win, data->img.img, 0, 0);
+
+    if (data->keys.space == 1 && !viseted)
+        viseted = 1;
+    if (viseted == 1)
+    {
+        if (++tick > 2)
+        {
+            tick = 0;
+            frame++;
+            if (frame > 4)
+            {
+                viseted = 0;
+                frame = 0;
+            } 
+        }
+    }
+    else if (frame == 4)
+    {
+        frame = 0;
+        tick = 0;
+    }
+
+    mlx_put_image_to_window(
+        data->mlx,
+        data->win,
+        data->an_arr[frame].img,
+        (WIDTH / 2) - (data->an_arr[frame].w / 2),
+        HEIGHT - data->an_arr[frame].h
+    );
+
+    return (1);
 }
+
 
 int mouse_mouvement(int x,int y,t_vars *data)
 {
@@ -109,6 +144,27 @@ int mouse_mouvement(int x,int y,t_vars *data)
     printf("%d ,, %d \n", x ,y);
     return(0);
 }
+int init_texture_ani(t_vars *vars,char *path,int dir)
+{
+    int i;
+
+    i = 0;
+    vars->an_arr[dir].img = mlx_xpm_file_to_image(vars->mlx, path,
+    &vars->an_arr[dir].w, 
+    &vars->an_arr[dir].h);
+    if (!vars->an_arr[dir].img)
+    {
+        while(i < dir - 1)
+            mlx_destroy_image(vars->mlx,vars->an_arr[i++].img);
+        vars->exit_code = 1;
+        ft_close(vars);
+    }
+
+    if(dir == WEST)
+        vars->clean_flag = 1;
+    return 0;
+}
+
 
 int main(int c, char **v)
 {
@@ -129,10 +185,18 @@ int main(int c, char **v)
     init_texture(&vars,game.file_no,NORTH);
     init_texture(&vars,game.file_so,SOUTH);
     init_texture(&vars,game.file_we,WEST);
+    
+    init_texture_ani(&vars,"1.xpm",0);
+    init_texture_ani(&vars,"2.xpm",1);
+    init_texture_ani(&vars,"3.xpm",2);
+    init_texture_ani(&vars,"4.xpm",3);
+    init_texture_ani(&vars,"5.xpm",4);
+
 	vars.player_x =game.player_x;
 	vars.player_y =game.player_y;
 	vars.agl_p = game.init_angle;
-	mlx_hook(vars.win, 3, 0, key_rel, &vars);
+	// mlx_put_image_to_window(vars.mlx,vars.win,vars.an_arr[4].img,0,0);
+    mlx_hook(vars.win, 3, 0, key_rel, &vars);
 	mlx_hook(vars.win, 6,(1L<<17), mouse_mouvement, &vars);
     // mlx_hook(vars.win,8,0,mouse_mouvement,&vars);
 	mlx_hook(vars.win, 2, 0, key_press, &vars);
