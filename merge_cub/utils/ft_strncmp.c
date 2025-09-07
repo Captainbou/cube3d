@@ -6,11 +6,29 @@
 /*   By: mboulagh <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/22 13:06:16 by mboulagh          #+#    #+#             */
-/*   Updated: 2025/08/19 18:42:14 by mboulagh         ###   ########.fr       */
+/*   Updated: 2025/09/07 21:43:19 by mboulagh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/cub3d.h"
+
+char	*ft_strncpy(char *dst, char *src, int n)
+{
+	int	i;
+
+	i = 0;
+	while (src[i] && i < n)
+	{
+		dst[i] = src[i];
+		i++;
+	}
+	while (i < n)
+	{
+		dst[i] = '\0';
+		i++;
+	}
+	return (dst);
+}
 
 int	ft_strncmp(char *s1, char *s2, size_t n)
 {

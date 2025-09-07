@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parsing_help2.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zbouchra <zbouchra@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: mboulagh <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/19 18:38:33 by mboulagh          #+#    #+#             */
-/*   Updated: 2025/09/04 17:38:54 by zbouchra         ###   ########.fr       */
+/*   Updated: 2025/09/07 21:28:56 by mboulagh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ int	is_wall_limit(t_game *game, int player)
 	int	x;
 
 	if (player != 1)
-		puts_error(4111);
+		puts_error("only one player");
 	y = 1;
 	while (y < game->y + 1)
 	{
@@ -26,19 +26,29 @@ int	is_wall_limit(t_game *game, int player)
 		while (x < game->x + 1)
 		{
 			if (game->new_map_2d[y][x] == '0'
+				|| ft_strchr(IS_PLAYER, game->new_map_2d[y][x])
 				|| game->new_map_2d[y][x] == game->player)
 			{
 				if (game->new_map_2d[y - 1][x] == ' '
 					|| game->new_map_2d[y + 1][x] == ' '
 					|| game->new_map_2d[y][x - 1] == ' '
 					|| game->new_map_2d[y][x + 1] == ' ')
-					puts_error(40000);
+					puts_error("The map must be closed/surrounded by walls");
 			}
 			x++;
 		}
 		y++;
 	}
 	return (0);
+}
+
+int	init_player_angl(t_game *game, int player)
+{
+	game->init_angle = (double)(game->player_char == 'N') * (M_PI * 3.0 / 2.0)
+		+ (double)(game->player_char == 'S') * (M_PI_2)
+		+ (double)(game->player_char == 'E') * 0.0
+		+ (double)(game->player_char == 'W') * M_PI;
+	return (is_wall_limit(game, player));
 }
 
 int	valid_map_char(t_game *game)
@@ -55,37 +65,17 @@ int	valid_map_char(t_game *game)
 		while (x < game->x + 1)
 		{
 			if (!ft_strchr(MAP_C, game->new_map_2d[y][x])
-				|| (ft_strchr(IS_PLAYER, game->new_map_2d[y][x])
-				&& player > 1))
-				puts_error(30);
-			if (ft_strchr(IS_PLAYER, game->new_map_2d[y][x]))
+				|| (ft_strchr(IS_PLAYER, game->new_map_2d[y][x]) && player > 1))
+				puts_error("The map must be composed of only valid caracter");
+			if (ft_strchr(IS_PLAYER, game->new_map_2d[y][x++]))
 			{
 				player++;
-				game->player_char = game->new_map_2d[y][x];
+				game->player_char = game->new_map_2d[y][x - 1];
 				game->player_y = (y * 32) + 16;
-				game->player_x = (x * 32) + 16;
+				game->player_x = ((x - 1) * 32) + 16;
 			}
-			x++;
 		}
 		y++;
 	}
-	game->init_angle = (double)(game->player_char == 'N') * (M_PI * 3.0 / 2.0)
-		+ (double)(game->player_char == 'S') * (M_PI_2)
-		+ (double)(game->player_char == 'E') * 0.0
-		+ (double)(game->player_char == 'W') * M_PI;
-	return (is_wall_limit(game, player));
-}
-
-void	print_grid(char **grid)
-{
-	int	i;
-
-	if (!grid)
-		return ;
-	i = 0;
-	while (grid[i])
-	{
-		printf("%s\n", grid[i]);
-		i++;
-	}
+	return (init_player_angl(game, player));
 }

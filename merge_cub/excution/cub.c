@@ -94,7 +94,7 @@ int hook(t_vars *data)
         viseted = 1;
     if (viseted == 1)
     {
-        if (++tick > 2)
+        if (++tick > 1)
         {
             tick = 0;
             frame++;
@@ -181,11 +181,10 @@ int main(int c, char **v)
 	vars.map = game.new_map_2d;
     vars.game = &game;
 	init_vars(&vars);
-    init_texture(&vars,game.file_ea,EAST);
     init_texture(&vars,game.file_no,NORTH);
     init_texture(&vars,game.file_so,SOUTH);
+    init_texture(&vars,game.file_ea,EAST);
     init_texture(&vars,game.file_we,WEST);
-    
     init_texture_ani(&vars,"1.xpm",0);
     init_texture_ani(&vars,"2.xpm",1);
     init_texture_ani(&vars,"3.xpm",2);

@@ -6,7 +6,7 @@
 /*   By: mboulagh <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/19 18:28:15 by mboulagh          #+#    #+#             */
-/*   Updated: 2025/08/30 19:59:20 by mboulagh         ###   ########.fr       */
+/*   Updated: 2025/09/07 21:49:06 by mboulagh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,8 @@ int	parse_f_c(t_game *game, int arg)
 
 	game->buff_2d = ft_split(game->buff, ' ');
 	if (ac_split(game->buff_2d) != 2)
-		puts_error(86);
+		puts_error("only one of WE , NO , SO , WE ||  F , C \
+		\nOR only one argument");
 	if (arg == F && !flor)
 	{
 		flor = 1;
@@ -33,17 +34,31 @@ int	parse_f_c(t_game *game, int arg)
 		game->f_c--;
 	}
 	else
-		puts_error(1008);
+		puts_error("only one of WE , NO , SO , WE OR F , C ");
 	return (0);
 }
 
 int	hundle_arg(t_game *game)
 {
 	int	arg;
+	int	i;
 
+	i = 0;
 	game->buff_2d = ft_split(game->buff, ' ');
 	if (ac_split(game->buff_2d) != 2 && !is_emty(game->buff))
-		puts_error(80);
+	{
+		puts_error("only one of WE , NO , SO , WE ||  F , C \n \
+		OR only one argument");
+	}
+	else if (is_emty(game->buff))
+	{
+		while (game->buff[i])
+		{
+			if (game->buff[i++] == ' ')
+				puts_error("the element can be separated only by empty line\n");
+		}
+	}
+	game->buff_2d[0] = ft_strncpy(game->buff_2d[0], game->buff, 1);
 	arg = is_arg(game->buff_2d[0], game);
 	if (arg == F || arg == C)
 		parse_f_c(game, arg);
@@ -67,8 +82,7 @@ void	read_file_content(t_game *game)
 		{
 			if (is_emty(game->buff) && visited)
 			{
-				printf("%s\n", game->buff);
-				puts_error(8888);
+				puts_error("empty line in map");
 			}
 			else if (!is_emty(game->buff))
 			{
@@ -91,7 +105,7 @@ int	is_valid_ext(t_game *game, char *ext, int flag_fd)
 		return (0);
 	game->fds[flag_fd] = open(ft_split(game->file, '\n')[0], O_RDONLY);
 	if (!(game->fds[flag_fd] >= 0))
-		puts_error(2977);
+		puts_error("open failed");
 	if (flag_fd == 1)
 		game->file_we = ft_split(game->file, '\n')[0];
 	else if (flag_fd == 2)
@@ -106,7 +120,7 @@ int	is_valid_ext(t_game *game, char *ext, int flag_fd)
 int	parsing(t_game *game)
 {
 	if (!is_valid_ext(game, "cub", 0))
-		return (puts_error(1));
+		return (puts_error("map in format *.cub"));
 	read_file_content(game);
 	get_max_len(game);
 	get_new_map(game);

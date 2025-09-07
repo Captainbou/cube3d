@@ -6,20 +6,16 @@
 /*   By: mboulagh <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/19 18:30:01 by mboulagh          #+#    #+#             */
-/*   Updated: 2025/08/19 19:23:23 by mboulagh         ###   ########.fr       */
+/*   Updated: 2025/09/07 19:55:50 by mboulagh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/cub3d.h"
 
-int	puts_error(int flag_exit)
+int	puts_error(char *message)
 {
-	printf("error%d\n", flag_exit);
-	if (flag_exit != 0)
-	{
-		exit(1);
-		return (0);
-	}
+	printf("Error\n%s\n", message);
+	exit(1);
 	return (0);
 }
 

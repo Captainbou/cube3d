@@ -6,38 +6,37 @@
 /*   By: mboulagh <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/18 17:50:32 by mboulagh          #+#    #+#             */
-/*   Updated: 2025/09/05 15:54:06 by mboulagh         ###   ########.fr       */
+/*   Updated: 2025/09/07 21:39:44 by mboulagh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef CUB3D_H
 # define CUB3D_H
 
-# include <mlx.h>
+# include <fcntl.h>
 # include <math.h>
 # include <stdio.h>
 # include <stdlib.h>
-# include <unistd.h>
-# include <fcntl.h>
-# include <sys/time.h>
 # include <string.h>
 # include <sys/errno.h>
-# include <libc.h>
+# include <sys/time.h>
+# include <unistd.h>
+# include <mlx.h>
 
-# define SPEED      2
-# define EPS        1e-6
-# define TILE       32
-# define WIDTH      1080
-# define HEIGHT     720
-# define MAP_C      " \n01SNWE"
-# define IS_PLAYER  "SNWE"
-# define MAP_FD     0
-# define NO         1
-# define SO         2
-# define WE         3
-# define EA         4
-# define F          5
-# define C          6
+# define SPEED   2
+# define EPS     1e-6
+# define TILE    32
+# define WIDTH   1080
+# define HEIGHT  720
+# define MAP_C   " \n01SNWE"
+# define IS_PLAYER "SNWE"
+# define MAP_FD  0
+# define NO      1
+# define SO      2
+# define WE      3
+# define EA      4
+# define F       5
+# define C       6
 
 typedef struct s_game	t_game;
 
@@ -57,7 +56,7 @@ typedef struct s_keys
 	int	d;
 	int	left;
 	int	right;
-	int space;
+	int	space;
 }	t_keys;
 
 typedef struct s_texture_vars
@@ -92,18 +91,18 @@ typedef enum e_direction
 
 typedef struct s_cast
 {
-	double    y_intercept;
-    double    x_intercept;
-    double    y_step;
-    double    x_step;
+	double	y_intercept;
+	double	x_intercept;
+	double	y_step;
+	double	x_step;
 }	t_cast;
 
 typedef struct s_ray
 {
-	t_direction dir;
-	int h_inter;
-	double angle;
-	double distance;
+	t_direction	dir;
+	int			h_inter;
+	double		angle;
+	double		distance;
 }	t_ray;
 
 typedef struct s_image
@@ -131,7 +130,6 @@ typedef struct s_vars
 	t_ray			*rays;
 	t_image			img_arr[4];
 	t_image			an_arr[6];
-	
 	t_image			*img_text;
 	t_image			img;
 	double			agl_p;
@@ -187,26 +185,26 @@ typedef struct s_game
 	int		ceiling_c;
 }	t_game;
 
-void    *ft_memcpy(void *dst, void *src, size_t n);
-void    *ft_memset(void *b, int c, size_t len);
-int        ft_atoi(char *str);
-void    ft_bzero(void *s, size_t n);
-void    *ft_calloc(size_t count, size_t size);
-char    **ft_split(char *s, char c);
-int        ft_strncmp(char *s1, char *s2, size_t n);
-char    *ft_strrchr(char *str, int c);
-char    *ft_substr(char *s, unsigned int start, size_t len);
-char    *ft_strjoin(char *s1, char *s2);
-int        ft_strlen(char *s);
-char    *ft_strchr(char *str, char c);
-char    *ft_strdup(char *s1);
-char    *get_next_line(int fd);
-size_t    ft_strlcpy(char *dst, char *src, size_t n);
+void	*ft_memcpy(void *dst, void *src, size_t n);
+void	*ft_memset(void *b, int c, size_t len);
+int		ft_atoi(char *str);
+void	ft_bzero(void *s, size_t n);
+void	*ft_calloc(size_t count, size_t size);
+char	**ft_split(char *s, char c);
+int		ft_strncmp(char *s1, char *s2, size_t n);
+char	*ft_strrchr(char *str, int c);
+char	*ft_substr(char *s, unsigned int start, size_t len);
+char	*ft_strjoin(char *s1, char *s2);
+int		ft_strlen(char *s);
+char	*ft_strchr(char *str, char c);
+char	*ft_strdup(char *s1);
+char	*get_next_line(int fd);
+size_t	ft_strlcpy(char *dst, char *src, size_t n);
 int		parsing(t_game *game);
 void	get_max_len(t_game *game);
 int		get_new_map(t_game *game);
 int		valid_map_char(t_game *game);
-int		puts_error(int flag_exit);
+int		puts_error(char *message);
 void	tab_to_space(char *buff);
 int		ac_split(char **av);
 int		is_emty(char *str);
@@ -216,21 +214,20 @@ void	help_color(t_game *game, int arg, char **args);
 int		is_valid_color(t_game *game, int arg);
 void	print_grid(char **grid);
 int		is_valid_ext(t_game *game, char *ext, int flag_fd);
-int ft_close(t_vars *data);
-double normalize_angle(double angle);
-double distance_lenght(t_vars *data, t_cast r_vars);
-double    get_h_hit(t_vars *data, int index);
-double get_v_hit(t_vars *data,int index);
-void get_ray_distance(t_vars *data, int index);
-int get_der(t_vars *data,int i);
-int move_player(t_vars *d, double angle);
-int key_rel(int key ,t_vars *vars);
-int key_press(int key ,t_vars *vars);
-int ft_move_(t_vars *vars);
-void    init_game_data(t_game *game, char *file);
-void init_vars(t_vars *data);
-int init_texture(t_vars *vars,char *path,int dir);
-int put_pixel_to_image(int x,int y,int color,t_vars *data);
-
-
+int		ft_close(t_vars *data);
+double	normalize_angle(double angle);
+double	distance_lenght(t_vars *data, t_cast r_vars);
+double	get_h_hit(t_vars *data, int index);
+double	get_v_hit(t_vars *data, int index);
+void	get_ray_distance(t_vars *data, int index);
+int		get_der(t_vars *data, int i);
+int		move_player(t_vars *d, double angle);
+int		key_rel(int key, t_vars *vars);
+int		key_press(int key, t_vars *vars);
+int		ft_move_(t_vars *vars);
+void	init_game_data(t_game *game, char *file);
+void	init_vars(t_vars *data);
+int		init_texture(t_vars *vars, char *path, int dir);
+int		put_pixel_to_image(int x, int y, int color, t_vars *data);
+char	*ft_strncpy(char *dst, char *src, int n);
 #endif

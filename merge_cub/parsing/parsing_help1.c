@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parsing_help1.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zbouchra <zbouchra@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: mboulagh <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/19 18:36:49 by mboulagh          #+#    #+#             */
-/*   Updated: 2025/09/04 17:38:25 by zbouchra         ###   ########.fr       */
+/*   Updated: 2025/09/07 21:51:19 by mboulagh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,8 +16,10 @@ int	hundle_texture_file(t_game *game, int arg)
 {
 	game->buff_2d = ft_split(game->buff, ' ');
 	if (ac_split(game->buff_2d) != 2 && !(game->path == 0 && game->f_c == 0))
-		puts_error(60);
+		puts_error("only one of WE , NO , SO , WE ||  F , C \n \
+		OR only one argument");
 	game->file = game->buff_2d[1];
+	game->buff_2d[0] = ft_strncpy(game->buff_2d[0], game->buff, 2);
 	arg = is_arg(game->buff_2d[0], game);
 	if (arg == NO && !game->fds[NO])
 		game->path--;
@@ -28,34 +30,38 @@ int	hundle_texture_file(t_game *game, int arg)
 	else if (arg == EA && !game->fds[EA])
 		game->path--;
 	else
-		puts_error(71);
-	return (is_valid_ext(game, "xpm", arg));
+		puts_error("Argument start with [NO],[SO],[WE],[EA] or [F],[C]sss \n");
+	if (!is_valid_ext(game, "xpm", arg))
+		puts_error("wall texture in format *.xpm");
+	return (0);
 }
 
 void	help_color(t_game *game, int arg, char **args)
 {
 	int	i;
 
-	i = 0;
 	if (arg == F)
 	{
 		game->floor[0] = ft_atoi(args[0]);
 		game->floor[1] = ft_atoi(args[1]);
 		game->floor[2] = ft_atoi(args[2]);
-		game->floor_c = (game->floor[0] << 16) | (game->floor[1] << 8) | (game->floor[2]);
+		game->floor_c = (game->floor[0] << 16)
+			| (game->floor[1] << 8) | (game->floor[2]);
 	}
 	else if (arg == C)
 	{
 		game->color[0] = ft_atoi(args[0]);
 		game->color[1] = ft_atoi(args[1]);
 		game->color[2] = ft_atoi(args[2]);
-		game->ceiling_c = (game->color[0] << 16) | (game->color[1] << 8) | (game->color[2]);
+		game->ceiling_c = (game->color[0] << 16)
+			| (game->color[1] << 8) | (game->color[2]);
 	}
-	while (i < 3 && 0)
+	i = 0;
+	while (i++ < 3)
 	{
-		if (game->floor[i] > 255 || game->color[i] > 255)
-			puts_error(177);
-		i++;
+		if ((arg == C && game->color[i - 1] > 255)
+			|| (arg == F && game->floor[i - 1] > 255))
+			puts_error("R,G,B colors in range color [0,255]");
 	}
 }
 
@@ -70,7 +76,7 @@ int	is_valid_color(t_game *game, int arg)
 	while (game->buff_2d[1][i])
 	{
 		if (!ft_strchr(",0123456789 \n", game->buff_2d[1][i]))
-			puts_error(97);
+			puts_error("R,G,B colors only number");
 		if (game->buff_2d[1][i] == ',')
 			cm++;
 		i++;
@@ -80,10 +86,10 @@ int	is_valid_color(t_game *game, int arg)
 	while (args && args[i])
 	{
 		if (is_emty(args[i++]) || ac_split(args) != 3)
-			puts_error(100009);
+			puts_error("only 3 number and 2 \',\'");
 	}
 	if (cm != 2)
-		puts_error(1422);
+		puts_error("only 3 number and 2 \',\'");
 	help_color(game, arg, args);
 	return (0);
 }
@@ -133,6 +139,5 @@ int	get_new_map(t_game *game)
 		i++;
 		j++;
 	}
-	print_grid(game->new_map_2d);
 	return (0);
 }
