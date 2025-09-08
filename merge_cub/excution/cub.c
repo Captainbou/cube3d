@@ -78,6 +78,14 @@ void draw_floor_cieling(t_vars *data)
         i++;
     }
 }
+// void draw_32_x(t_vars *data,int y,int x,int color)
+// {
+//     int i = 32;
+//     while(i--)
+//     {
+//         put_pixel_to_image(x++,y,color,data);
+//     }
+// }
 
 int hook(t_vars *data)	
 {
@@ -88,8 +96,38 @@ int hook(t_vars *data)
     draw_floor_cieling(data);
     ft_move_(data);
     put_fov(data);
-    mlx_put_image_to_window(data->mlx, data->win, data->img.img, 0, 0);
 
+int y = 0;
+double start_map_x = data->player_x - (2.5 * 32);
+double start_map_y = data->player_y - (2.5 * 32);
+
+while (y < (5 * 32))
+{
+    int x = 0;
+    double current_map_x = start_map_x; 
+
+    while (x < (5 * 32))
+    {
+        int x_map = (int)(current_map_x / 32);
+        int y_map = (int)(start_map_y / 32);
+
+        printf("%d %d\n", x_map, y_map);
+
+        if (data->map[y_map] && data->map[y_map][x_map] == '1')
+            put_pixel_to_image(x, y, 0, data);
+        else
+            put_pixel_to_image(x, y, 0xFFFFFF, data);
+
+        current_map_x++;
+        x++;
+    }
+    start_map_y++;
+    y++;
+}
+
+
+
+    mlx_put_image_to_window(data->mlx, data->win, data->img.img, 0, 0);
     if (data->keys.space == 1 && !viseted)
         viseted = 1;
     if (viseted == 1)

@@ -1,15 +1,13 @@
-
-EA ./texture/east_texture.xpm
-EA ./texture/east_texture.xpm
-SO ./texture/south_texture.xpm
-WE ./texture/west_texture.xpm
-
+EA z1.xpm
+NO z1.xpm
+SO z1.xpm
+WE z1.xpm
 
 C 0,200,255
 F 220,100,0
 
 11111111
-10000001
+1N000001
 10000001
 1000N001
 11111111
