@@ -100,20 +100,19 @@ int hook(t_vars *data)
 int y = 0;
 double start_map_x = data->player_x - (2.5 * 32);
 double start_map_y = data->player_y - (2.5 * 32);
-
+int x;
 while (y < (5 * 32))
 {
-    int x = 0;
+    x = 0;
     double current_map_x = start_map_x; 
 
     while (x < (5 * 32))
     {
         int x_map = (int)(current_map_x / 32);
         int y_map = (int)(start_map_y / 32);
-
-        printf("%d %d\n", x_map, y_map);
-
-        if (data->map[y_map] && data->map[y_map][x_map] == '1')
+        if ( x <= ((5 * 32) / 2) + 5 && x >= ((5 * 32) / 2) -5 && (y <= ((5 * 32) / 2) + 5 && y >= ((5 * 32) / 2) -5))
+            put_pixel_to_image(x, y, 0xFF0000, data);
+        else if (data->map[y_map] && data->map[y_map][x_map] == '1')
             put_pixel_to_image(x, y, 0, data);
         else
             put_pixel_to_image(x, y, 0xFFFFFF, data);
@@ -124,6 +123,7 @@ while (y < (5 * 32))
     start_map_y++;
     y++;
 }
+            // put_pixel_to_image(x / 2, y/2, 0, data);
 
 
 
