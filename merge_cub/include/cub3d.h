@@ -6,7 +6,7 @@
 /*   By: mboulagh <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/18 17:50:32 by mboulagh          #+#    #+#             */
-/*   Updated: 2025/09/07 21:39:44 by mboulagh         ###   ########.fr       */
+/*   Updated: 2025/09/08 16:10:16 by mboulagh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -146,7 +146,7 @@ typedef struct s_malloc
 }	t_malloc;
 
 void	*ft_malloc(size_t size);
-void	free_malloc_list(int status);
+void	free_malloc_list(void);
 
 typedef struct s_game
 {

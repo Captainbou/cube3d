@@ -6,7 +6,7 @@
 /*   By: mboulagh <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/20 10:00:03 by mboulagh          #+#    #+#             */
-/*   Updated: 2025/08/20 10:05:50 by mboulagh         ###   ########.fr       */
+/*   Updated: 2025/09/08 16:10:04 by mboulagh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,7 @@ static	t_malloc	**root(void)
 	return (&ptr);
 }
 
-void	free_malloc_list(int status)
+void	free_malloc_list(void)
 {
 	t_malloc	**head;
 	t_malloc	*current;
@@ -65,7 +65,7 @@ void	free_malloc_list(int status)
 		current = next_node;
 	}
 	*head = NULL;
-	exit(status);
+	exit(1);
 }
 
 void	*ft_malloc(size_t size)
@@ -75,12 +75,12 @@ void	*ft_malloc(size_t size)
 
 	ptr = malloc(size);
 	if (!ptr)
-		free_malloc_list(2);
+		free_malloc_list();
 	node = malloc(sizeof(t_malloc));
 	if (!node)
 	{
 		free(ptr);
-		free_malloc_list(2);
+		free_malloc_list();
 	}
 	node->ptr = ptr;
 	node->next = NULL;

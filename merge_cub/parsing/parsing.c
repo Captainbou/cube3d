@@ -6,7 +6,7 @@
 /*   By: mboulagh <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/19 18:28:15 by mboulagh          #+#    #+#             */
-/*   Updated: 2025/09/07 21:49:06 by mboulagh         ###   ########.fr       */
+/*   Updated: 2025/09/08 16:02:48 by mboulagh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -103,7 +103,9 @@ int	is_valid_ext(t_game *game, char *ext, int flag_fd)
 		return (0);
 	if (ft_strncmp(ft_strrchr(game->file, '.') + 1, ext, ft_strlen(ext)) != 0)
 		return (0);
-	game->fds[flag_fd] = open(ft_split(game->file, '\n')[0], O_RDONLY);
+	if (flag_fd == 0)
+		game->fds[flag_fd] = open(ft_split(game->file, '\n')[0], O_RDONLY);
+	
 	if (!(game->fds[flag_fd] >= 0))
 		puts_error("open failed");
 	if (flag_fd == 1)
@@ -122,6 +124,7 @@ int	parsing(t_game *game)
 	if (!is_valid_ext(game, "cub", 0))
 		return (puts_error("map in format *.cub"));
 	read_file_content(game);
+	close(game->fds[0]);
 	get_max_len(game);
 	get_new_map(game);
 	valid_map_char(game);

@@ -6,7 +6,7 @@
 /*   By: mboulagh <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/19 18:36:49 by mboulagh          #+#    #+#             */
-/*   Updated: 2025/09/07 21:51:19 by mboulagh         ###   ########.fr       */
+/*   Updated: 2025/09/08 16:08:04 by mboulagh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -122,12 +122,19 @@ int	get_new_map(t_game *game)
 	int	j;
 
 	i = 0;
-	game->new_map_2d = ft_malloc((game->y + 3) * sizeof(char *));
+	game->new_map_2d = malloc((game->y + 3) * sizeof(char *));
+	if (!game->new_map_2d)
+		puts_error("malloc failed");
 	while (i < game->y + 2)
 	{
 		game->new_map_2d[i] = ft_calloc(game->x + 3, 1);
-		ft_memset(game->new_map_2d[i], ' ', game->x + 2);
-		i++;
+		if (!game->new_map_2d[i])
+		{
+			while (--i >= 0)
+				free(game->new_map_2d[i]);
+			return(free(game->new_map_2d),puts_error("malloc failed"));
+		}	
+		ft_memset(game->new_map_2d[i++], ' ', game->x + 2);
 	}
 	game->new_map_2d[i] = NULL;
 	i = 0;

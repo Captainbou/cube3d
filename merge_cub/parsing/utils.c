@@ -6,7 +6,7 @@
 /*   By: mboulagh <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/19 18:30:01 by mboulagh          #+#    #+#             */
-/*   Updated: 2025/09/07 19:55:50 by mboulagh         ###   ########.fr       */
+/*   Updated: 2025/09/08 16:08:59 by mboulagh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,7 @@
 int	puts_error(char *message)
 {
 	printf("Error\n%s\n", message);
+	free_malloc_list();
 	exit(1);
 	return (0);
 }

@@ -6,7 +6,7 @@
 /*   By: mboulagh <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/19 18:38:33 by mboulagh          #+#    #+#             */
-/*   Updated: 2025/09/07 21:28:56 by mboulagh         ###   ########.fr       */
+/*   Updated: 2025/09/08 16:03:41 by mboulagh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ int	is_wall_limit(t_game *game, int player)
 	int	x;
 
 	if (player != 1)
-		puts_error("only one player");
+		puts_error("only one player \nOr empty file");
 	y = 1;
 	while (y < game->y + 1)
 	{
