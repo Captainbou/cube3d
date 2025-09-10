@@ -46,12 +46,38 @@ int key_rel(int key ,t_vars *vars)
         vars->keys.left = 0;
     return ( 0);
 }
+
+void break_wall(t_vars *game)
+{
+
+    double dir_x = cos(game->agl_p);
+    double dir_y = sin(game->agl_p);
+
+    int dx = (int)(game->player_x + dir_x * 10);
+    int dy = (int)(game->player_y + dir_y * 10);
+
+    int map_x = dx / 32;
+    int map_y = dy / 32;
+
+    if (map_y < 0 || map_x < 0)
+        return;
+
+    if (game->map[map_y][map_x] == '1')
+        game->map[map_y][map_x] = 'E';
+    else if (game->map[map_y][map_x] == 'E' && map_y != (int)game->player_y/32 && map_x != (int)game->player_x/32 )
+        game->map[map_y][map_x] = '1';
+}
+
+
 int key_press(int key ,t_vars *vars)
 {
 	if (key == 53) 
         ft_close(vars);
+    if (key == 14)
+        break_wall(vars);
+    
     if (key == 49)
-    vars->keys.space = 1;
+        vars->keys.space = 1;
     if (key == 13)
         vars->keys.w = 1;
     if (key == 1)

@@ -208,7 +208,7 @@ int main(int c, char **v)
 {
 	t_vars vars;
 	t_game	game;
-    // atexit(f);
+
 	if (c != 2)
 		return (0);
 	init_game_data(&game, v[1]);
@@ -235,7 +235,6 @@ int main(int c, char **v)
 	// mlx_put_image_to_window(vars.mlx,vars.win,vars.an_arr[4].img,0,0);
     mlx_hook(vars.win, 3, 0, key_rel, &vars);
 	mlx_hook(vars.win, 6,(1L<<17), mouse_mouvement, &vars);
-    // mlx_hook(vars.win,8,0,mouse_mouvement,&vars);
 	mlx_hook(vars.win, 2, 0, key_press, &vars);
 	mlx_hook(vars.win, 17, 0, ft_close, &vars);
 	mlx_loop_hook(vars.mlx, hook, &vars);
