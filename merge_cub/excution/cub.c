@@ -3,15 +3,11 @@
 void draw_texture(t_vars *data,int i)
 {
 	data->rays[i].dir = get_der(data,i);
-    if (data->rays[i].is_door == 1)
-    {
-        printf("------------->\n");
-        data->img_text = &data->img_arr[WEST];
-    }
-    else 
         data->img_text = &data->img_arr[data->rays[i].dir];
 	data->t_inf.hit_x = data->player_x + data->rays[i].distance * cos(data->rays[i].angle);
 	data->t_inf.hit_y = data->player_y + data->rays[i].distance * sin(data->rays[i].angle);
+    if (data->map[(int)data->t_inf.hit_y/32][(int)data->t_inf.hit_x/32] == 'D')
+        data->img_text = &data->img_arr[0];
     if (data->rays[i].dir == EAST || data->rays[i].dir == WEST)
         data->t_inf.wall_x = fmod(data->t_inf.hit_y, TILE) / TILE;
     else

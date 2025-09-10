@@ -19,7 +19,8 @@ int move_player(t_vars *d, double angle)
         ty = (int)((ny - 5)/ TILE);
 	if (tx > 0 && tx < d->game->x && ty > 0 && ty < d->game->y && d->map[(int)d->player_y/TILE][tx] != '1' 
         && d->map[(int)d->player_y/TILE][tx] != ' ' && d->map[ty][(int)d->player_x/TILE] != '1' 
-        && d->map[ty][(int)d->player_x/TILE] != ' ')
+        && d->map[ty][(int)d->player_x/TILE] != ' '
+        && d->map[ty][tx] != 'D')
 	{
 		d->player_x = nx;
 		d->player_y = ny;
@@ -52,7 +53,8 @@ void break_wall(t_vars *game)
 
     double dir_x = cos(game->agl_p);
     double dir_y = sin(game->agl_p);
-
+    if(game->map[(int)game->player_y/32][(int)game->player_x/32] == 'O')
+        return;
     int dx = (int)(game->player_x + dir_x * 10);
     int dy = (int)(game->player_y + dir_y * 10);
 
@@ -64,8 +66,10 @@ void break_wall(t_vars *game)
 
     if (game->map[map_y][map_x] == 'D')
         game->map[map_y][map_x] = 'O';
-    else if (game->map[map_y][map_x] == 'O' && map_y != (int)game->player_y/32 && map_x != (int)game->player_x/32 )
+    else if (game->map[map_y][map_x] == 'O')
         game->map[map_y][map_x] = 'D';
+    // else if (game->map[map_y][map_x] == 'O' && map_y != (int)game->player_y/32 && map_x != (int)game->player_x/32 )
+    //     game->map[map_y][map_x] = 'D';
 }
 
 
