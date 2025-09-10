@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zbouchra <zbouchra@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: mboulagh <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/18 17:50:32 by mboulagh          #+#    #+#             */
-/*   Updated: 2025/09/10 15:30:37 by zbouchra         ###   ########.fr       */
+/*   Updated: 2025/09/10 17:03:29 by mboulagh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@
 # define TILE    32
 # define WIDTH   1080
 # define HEIGHT  720
-# define MAP_C   " \n01SNWE"
+# define MAP_C   " \n01SNWED"
 # define IS_PLAYER "SNWE"
 # define MAP_FD  0
 # define NO      1

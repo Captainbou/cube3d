@@ -43,7 +43,7 @@ void init_vars(t_vars *data)
         perror("Error\n");
         ft_close(data);
     }
-    ft_memset(&data->rays,0,sizeof(t_ray)*WIDTH);
+    // ft_memset(&data->rays,0,sizeof(t_ray)*WIDTH);
 }
 
 int init_texture(t_vars *vars,char *path,int dir)
