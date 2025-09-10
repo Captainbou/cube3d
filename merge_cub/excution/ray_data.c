@@ -7,18 +7,21 @@ double distance_lenght(t_vars *data, t_cast r_vars,int index)
 
     next_x = r_vars.x_intercept;
     next_y = r_vars.y_intercept;
-    while ((int)(next_x / TILE) > 0
-            && (int)(next_x / TILE) <= data->info_map.line_len
-            && (int)(next_y / TILE) > 0
-            && (int)(next_y / TILE) <= data->info_map.num_lines
-            && (data->map[(int)(next_y / TILE)][(int)(next_x / TILE)] != '1')
-            && (data->map[(int)(next_y / TILE)][(int)(next_x / TILE)] != 'D'))
+    data->rays[index].is_door = 0;
+    while (1)
     {
-    if(data->map[(int)(next_y / TILE)][(int)(next_x / TILE)] == 'D')
-    {
-        data->rays[index].is_door = 1;
-        printf("door\n");
-    }
+        if((int)(next_x / TILE) < 0
+            || (int)(next_x / TILE) >= data->info_map.line_len
+            || (int)(next_y / TILE) < 0
+            || (int)(next_y / TILE) >= data->info_map.num_lines)
+            break;
+        if(data->map[(int)(next_y / TILE)][(int)(next_x / TILE)] == 'D')
+        {
+            data->rays[index].is_door = 1;
+            break;
+        }
+        if(data->map[(int)(next_y / TILE)][(int)(next_x / TILE)] == '1')
+            break;
         next_x += r_vars.x_step;
         next_y += r_vars.y_step;
     }
