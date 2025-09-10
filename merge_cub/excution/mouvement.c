@@ -63,8 +63,8 @@ void break_wall(t_vars *game)
         return;
 
     if (game->map[map_y][map_x] == '1')
-        game->map[map_y][map_x] = 'E';
-    else if (game->map[map_y][map_x] == 'E' && map_y != (int)game->player_y/32 && map_x != (int)game->player_x/32 )
+        game->map[map_y][map_x] = 'O';
+    else if (game->map[map_y][map_x] == 'O' && map_y != (int)game->player_y/32 && map_x != (int)game->player_x/32 )
         game->map[map_y][map_x] = '1';
 }
 

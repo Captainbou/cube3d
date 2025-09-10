@@ -1,6 +1,6 @@
 #include "../include/cub3d.h"
 
-double distance_lenght(t_vars *data, t_cast r_vars)
+double distance_lenght(t_vars *data, t_cast r_vars,int index)
 {
     double    next_x;
     double    next_y;
@@ -11,8 +11,14 @@ double distance_lenght(t_vars *data, t_cast r_vars)
             && (int)(next_x / TILE) <= data->info_map.line_len
             && (int)(next_y / TILE) > 0
             && (int)(next_y / TILE) <= data->info_map.num_lines
-            && (data->map[(int)(next_y / TILE)][(int)(next_x / TILE)] != '1'))
+            && (data->map[(int)(next_y / TILE)][(int)(next_x / TILE)] != '1')
+            && (data->map[(int)(next_y / TILE)][(int)(next_x / TILE)] != 'D'))
     {
+    if(data->map[(int)(next_y / TILE)][(int)(next_x / TILE)] == 'D')
+    {
+        data->rays[index].is_door = 1;
+        printf("door\n");
+    }
         next_x += r_vars.x_step;
         next_y += r_vars.y_step;
     }
@@ -39,7 +45,7 @@ double    get_h_hit(t_vars *data, int index)
     }
     r_vars.x_intercept = data->player_x + (r_vars.y_intercept - data->player_y) / tan(data->rays[index].angle);
     r_vars.x_step = r_vars.y_step / tan(data->rays[index].angle);
-    return (distance_lenght(data,r_vars));
+    return (distance_lenght(data,r_vars,index));
 }
 double get_v_hit(t_vars *data,int index)
 {
@@ -60,7 +66,7 @@ double get_v_hit(t_vars *data,int index)
     }
     r_vars.y_intercept = data->player_y + (r_vars.x_intercept - data->player_x) * tan(data->rays[index].angle);
     r_vars.y_step = r_vars.x_step * tan(data->rays[index].angle);
-    return (distance_lenght(data,r_vars));
+    return (distance_lenght(data,r_vars,index));
 }
 
 

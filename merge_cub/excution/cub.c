@@ -30,9 +30,8 @@ void put_fov(t_vars *data)
     int i;
 
     i = 0;
-    data->t_inf.fov = 60 * (M_PI / 180);
+    
     data->t_inf.start = data->agl_p - data->t_inf.fov / 2;
-    data->t_inf.step = data->t_inf.fov / WIDTH;
 	while (i < WIDTH)
     {
         data->rays[i].angle = normalize_angle(data->t_inf.start + i * data->t_inf.step);

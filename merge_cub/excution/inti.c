@@ -25,6 +25,8 @@ void    init_game_data(t_game *game, char *file)
 void init_vars(t_vars *data)
 {
     data->mouse_pos = WIDTH/2;
+    data->t_inf.fov = 60 * (M_PI / 180);
+    data->t_inf.step = data->t_inf.fov / WIDTH;
 	data->mlx = mlx_init();
 	data->rays = malloc(sizeof(t_ray) * WIDTH);
     if(data->mlx)

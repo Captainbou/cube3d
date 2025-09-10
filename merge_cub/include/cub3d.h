@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mboulagh <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: zbouchra <zbouchra@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/18 17:50:32 by mboulagh          #+#    #+#             */
-/*   Updated: 2025/09/08 22:11:49 by mboulagh         ###   ########.fr       */
+/*   Updated: 2025/09/10 15:30:37 by zbouchra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -103,6 +103,7 @@ typedef struct s_ray
 	int			h_inter;
 	double		angle;
 	double		distance;
+	int			is_door;
 }	t_ray;
 
 typedef struct s_image
@@ -216,7 +217,7 @@ void	print_grid(char **grid);
 int		is_valid_ext(t_game *game, char *ext, int flag_fd);
 int		ft_close(t_vars *data);
 double	normalize_angle(double angle);
-double	distance_lenght(t_vars *data, t_cast r_vars);
+// double	distance_lenght(t_vars *data, t_cast r_vars);
 double	get_h_hit(t_vars *data, int index);
 double	get_v_hit(t_vars *data, int index);
 void	get_ray_distance(t_vars *data, int index);
