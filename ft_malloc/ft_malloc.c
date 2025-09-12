@@ -1,0 +1,89 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_malloc.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mboulagh <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/08/20 10:00:03 by mboulagh          #+#    #+#             */
+/*   Updated: 2025/09/08 16:10:04 by mboulagh         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../include/cub3d.h"
+
+static t_malloc	*last(t_malloc *lst)
+{
+	if (!lst)
+		return (NULL);
+	while (lst->next)
+	{
+		lst = lst->next;
+	}
+	return (lst);
+}
+
+static void	ft_lstadd_back_malloc(t_malloc **lst, t_malloc *new)
+{
+	t_malloc	*tmp;
+
+	if (!lst || !new)
+		return ;
+	if (*lst == NULL)
+	{
+		*lst = new;
+		return ;
+	}
+	tmp = last(*lst);
+	if (tmp)
+		tmp->next = new;
+}
+
+static t_malloc	**root(void)
+{
+	static t_malloc	*ptr;
+
+	return (&ptr);
+}
+
+void	free_malloc_list(void)
+{
+	t_malloc	**head;
+	t_malloc	*current;
+	t_malloc	*next_node;
+
+	head = root();
+	if (!head || !*head)
+		exit(2);
+	current = *head;
+	while (current)
+	{
+		next_node = current->next;
+		if (current->ptr)
+			free(current->ptr);
+		free(current);
+		current = next_node;
+	}
+	*head = NULL;
+	exit(1);
+}
+
+void	*ft_malloc(size_t size)
+{
+	t_malloc	*node;
+	void		*ptr;
+
+	ptr = malloc(size);
+	if (!ptr)
+		free_malloc_list();
+	node = malloc(sizeof(t_malloc));
+	if (!node)
+	{
+		free(ptr);
+		free_malloc_list();
+	}
+	node->ptr = ptr;
+	node->next = NULL;
+	ft_lstadd_back_malloc(root(), node);
+	return (ptr);
+}
