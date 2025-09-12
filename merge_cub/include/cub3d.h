@@ -6,7 +6,7 @@
 /*   By: zbouchra <zbouchra@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/18 17:50:32 by mboulagh          #+#    #+#             */
-/*   Updated: 2025/09/12 16:53:16 by zbouchra         ###   ########.fr       */
+/*   Updated: 2025/09/12 17:01:28 by zbouchra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,6 @@
 # include <mlx.h>
 
 # define SPEED   2
-# define EPS     1e-6
 # define TILE    32
 # define WIDTH   1080
 # define HEIGHT  720
