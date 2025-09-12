@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   get_next_line_utils.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mboulagh <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: zbouchra <zbouchra@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/18 22:12:08 by mboulagh          #+#    #+#             */
-/*   Updated: 2025/08/20 10:07:57 by mboulagh         ###   ########.fr       */
+/*   Updated: 2025/09/12 18:03:03 by zbouchra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../include/cub3d.h"
+#include "../mandatory/include/cub3d.h"
 
 int	ft_strlen(char *s)
 {

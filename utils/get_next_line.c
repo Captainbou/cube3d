@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   get_next_line.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mboulagh <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: zbouchra <zbouchra@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/18 22:12:11 by mboulagh          #+#    #+#             */
-/*   Updated: 2025/08/20 10:18:00 by mboulagh         ###   ########.fr       */
+/*   Updated: 2025/09/12 18:03:04 by zbouchra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../include/cub3d.h"
+#include "../mandatory/include/cub3d.h"
 
 char	*read_line(int fd, char *temp)
 {

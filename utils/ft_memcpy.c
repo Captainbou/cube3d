@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   ft_memcpy.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mboulagh <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: zbouchra <zbouchra@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/22 18:08:44 by mboulagh          #+#    #+#             */
-/*   Updated: 2025/08/20 10:13:25 by mboulagh         ###   ########.fr       */
+/*   Updated: 2025/09/12 18:02:55 by zbouchra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../include/cub3d.h"
+#include "../mandatory/include/cub3d.h"
 
 void	*ft_memcpy(void *dst, void *src, size_t n)
 {

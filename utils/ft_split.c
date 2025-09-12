@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   ft_split.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mboulagh <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: zbouchra <zbouchra@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/26 14:37:11 by mboulagh          #+#    #+#             */
-/*   Updated: 2025/08/20 10:16:46 by mboulagh         ###   ########.fr       */
+/*   Updated: 2025/09/12 18:02:57 by zbouchra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../include/cub3d.h"
+#include "../mandatory/include/cub3d.h"
 
 size_t	ft_strlcpy(char *dst, char *src, size_t n)
 {

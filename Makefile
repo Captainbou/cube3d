@@ -1,5 +1,5 @@
 NAME=cub
-
+NB=cub_bonus
 LSRC=utils/ft_atoi.c \
        utils/ft_bzero.c \
        utils/ft_calloc.c \
@@ -10,25 +10,38 @@ LSRC=utils/ft_atoi.c \
        utils/ft_strrchr.c \
        utils/ft_substr.c \
        utils/get_next_line.c \
-       utils/get_next_line_utils.c
-SRC= excution/cub.c excution/inti.c excution/mouvement.c excution/ray_data.c excution/utils.c \
-     parsing/parsing.c \
-     parsing/parsing_help1.c \
-     parsing/parsing_help2.c \
-     parsing/utils.c \
-     ft_malloc/ft_malloc.c
+       utils/get_next_line_utils.c \
+	   utils/ft_malloc.c
+SRC= mandatory/excution/cub.c mandatory/excution/inti.c mandatory/excution/mouvement.c mandatory/excution/ray_data.c mandatory/excution/utils.c \
+     mandatory/parsing/parsing.c \
+     mandatory/parsing/parsing_help1.c \
+     mandatory/parsing/parsing_help2.c \
+     mandatory/parsing/utils.c \
+     
+
+SRCB= bonus/excution/cub.c bonus/excution/inti.c bonus/excution/mouvement.c bonus/excution/ray_data.c bonus/excution/utils.c \
+     bonus/parsing/parsing.c \
+     bonus/parsing/parsing_help1.c \
+     bonus/parsing/parsing_help2.c \
+     bonus/parsing/utils.c \
      
 
 LOBJ=$(LSRC:.c=.o)
 
 OBJ=$(SRC:.c=.o)
+OBJB=$(SRCB:.c=.o)
 
 CC=cc
 
-FLAGS= -Wall -Werror -Wextra -Wall
+FLAGS= -Wall -Werror -Wextra 
 
 
-%.o : %.c include/cub3d.h
+utils/%.o : utils/%.c mandatory/include/cub3d.h
+	$(CC) $(FLAGS) -c $< -o $@
+mandatory/%.o : mandatory/%.c mandatory/include/cub3d.h
+	$(CC) $(FLAGS) -c $< -o $@
+
+bonus/%.o : bonus/%.c bonus/include/cub3d.h
 	$(CC) $(FLAGS) -c $< -o $@
 
 all: $(NAME)
@@ -36,10 +49,15 @@ all: $(NAME)
 $(NAME): $(OBJ) $(LOBJ)
 	$(CC) $(FLAGS) $(OBJ) $(LOBJ)  -lmlx -framework openGL -framework AppKit -o $(NAME)
 
+$(NB): $(OBJB) $(LOBJ)
+	$(CC) $(FLAGS) $(OBJB) $(LOBJ)  -lmlx -framework openGL -framework AppKit -o $(NB)
+
 clean:
-	rm -f $(OBJ) $(LOBJ)
+	rm -f $(OBJ) $(OBJB) $(LOBJ)
 
 fclean: clean
-	rm -f $(NAME)
+	rm -f $(NAME) $(NB)
+
+bonus: $(NB)
 
 re: fclean all

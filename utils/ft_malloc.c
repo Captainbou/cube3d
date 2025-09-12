@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   ft_malloc.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mboulagh <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: zbouchra <zbouchra@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/20 10:00:03 by mboulagh          #+#    #+#             */
-/*   Updated: 2025/09/08 16:10:04 by mboulagh         ###   ########.fr       */
+/*   Updated: 2025/09/12 18:01:11 by zbouchra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../include/cub3d.h"
+#include "../mandatory/include/cub3d.h"
 
 static t_malloc	*last(t_malloc *lst)
 {
