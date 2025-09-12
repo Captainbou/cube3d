@@ -70,7 +70,7 @@ static int	get_index(char *str, int end, char c, int *beg)
 
 static char	**allc_failed(char **ptr, int word, char *s, char c)
 {
-	int	i ;
+	int	i;
 	int	start;
 	int	end;
 

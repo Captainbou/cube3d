@@ -30,7 +30,7 @@ char	*ft_substr(char *s, unsigned int start, size_t len)
 	{
 		sub_len = len - (s_len - start);
 		if (sub_len >= 0 && len <= s_len)
-			sub_len = len + 1 ;
+			sub_len = len + 1;
 		else
 			sub_len = len - start + 1;
 	}

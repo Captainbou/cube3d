@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mboulagh <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: zbouchra <zbouchra@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/18 17:50:32 by mboulagh          #+#    #+#             */
-/*   Updated: 2025/09/10 17:03:29 by mboulagh         ###   ########.fr       */
+/*   Updated: 2025/09/12 16:53:16 by zbouchra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -91,8 +91,8 @@ typedef enum e_direction
 
 typedef struct s_cast
 {
-	double	y_intercept;
-	double	x_intercept;
+	double	f_yintr;
+	double	f_xintr;
 	double	y_step;
 	double	x_step;
 }	t_cast;
@@ -103,7 +103,9 @@ typedef struct s_ray
 	int			h_inter;
 	double		angle;
 	double		distance;
-	int			is_door;
+	int			is_door_h;
+	int			is_door_v;
+
 }	t_ray;
 
 typedef struct s_image
@@ -129,10 +131,11 @@ typedef struct s_vars
 	char			**map;
 	t_texture_vars	t_inf;
 	t_ray			*rays;
-	t_image			img_arr[4];
+	t_image			img_arr[5];
 	t_image			an_arr[6];
 	t_image			*img_text;
 	t_image			img;
+	t_image 		door;
 	double			agl_p;
 	t_map			info_map;
 	int				exit_code;

@@ -17,8 +17,8 @@ char	*ft_strrchr(char *str, int c)
 	int		i;
 	char	*s;
 
-	s = (char *) str;
-	i = (int) ft_strlen(str);
+	s = (char *)str;
+	i = (int)ft_strlen(str);
 	while (i >= 0)
 	{
 		if (s[i] == (char)c)

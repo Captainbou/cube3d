@@ -25,7 +25,7 @@ OBJ=$(SRC:.c=.o)
 
 CC=cc
 
-FLAGS= -fsanitize=address -g #-Wall -Werror -Wextra -Wall
+FLAGS= -Wall -Werror -Wextra -Wall
 
 
 %.o : %.c include/cub3d.h

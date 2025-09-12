@@ -25,13 +25,12 @@ int	is_wall_limit(t_game *game, int player)
 		x = 1;
 		while (x < game->x + 1)
 		{
-			if (game->new_map_2d[y][x] == '0'
-				|| ft_strchr(IS_PLAYER, game->new_map_2d[y][x])
+			if (game->new_map_2d[y][x] == '0' || ft_strchr(IS_PLAYER,
+					game->new_map_2d[y][x])
 				|| game->new_map_2d[y][x] == game->player)
 			{
-				if (game->new_map_2d[y - 1][x] == ' '
-					|| game->new_map_2d[y + 1][x] == ' '
-					|| game->new_map_2d[y][x - 1] == ' '
+				if (game->new_map_2d[y - 1][x] == ' ' || game->new_map_2d[y
+					+ 1][x] == ' ' || game->new_map_2d[y][x - 1] == ' '
 					|| game->new_map_2d[y][x + 1] == ' ')
 					puts_error("The map must be closed/surrounded by walls");
 			}

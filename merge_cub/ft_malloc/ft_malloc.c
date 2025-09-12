@@ -12,7 +12,7 @@
 
 #include "../include/cub3d.h"
 
-static	t_malloc	*last(t_malloc *lst)
+static t_malloc	*last(t_malloc *lst)
 {
 	if (!lst)
 		return (NULL);
@@ -23,7 +23,7 @@ static	t_malloc	*last(t_malloc *lst)
 	return (lst);
 }
 
-static	void	ft_lstadd_back_malloc(t_malloc **lst, t_malloc *new)
+static void	ft_lstadd_back_malloc(t_malloc **lst, t_malloc *new)
 {
 	t_malloc	*tmp;
 
@@ -39,7 +39,7 @@ static	void	ft_lstadd_back_malloc(t_malloc **lst, t_malloc *new)
 		tmp->next = new;
 }
 
-static	t_malloc	**root(void)
+static t_malloc	**root(void)
 {
 	static t_malloc	*ptr;
 
