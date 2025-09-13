@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub_bonus.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mboulagh <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: zbouchra <zbouchra@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/12 16:38:19 by zbouchra          #+#    #+#             */
-/*   Updated: 2025/09/13 09:58:38 by mboulagh         ###   ########.fr       */
+/*   Updated: 2025/09/13 11:13:39 by zbouchra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,10 +64,10 @@ void	put_fov(t_vars *data)
 		data->rays[i].angle = normalize_angle(data->t_inf.start + i
 				* data->t_inf.step);
 		get_ray_distance(data, i);
-		data->t_inf.prepdist = data->rays[i].distance * cos(data->rays[i].angle
+		data->t_inf.real_dist = data->rays[i].distance * cos(data->rays[i].angle
 				- data->agl_p);
 		data->t_inf.projplane = (WIDTH) / (2 * tan(data->t_inf.fov / 2));
-		data->t_inf.wallheight = (TILE / data->t_inf.prepdist)
+		data->t_inf.wallheight = (TILE / data->t_inf.real_dist)
 			* data->t_inf.projplane;
 		data->t_inf.wallhstrip = (int)data->t_inf.wallheight;
 		data->t_inf.walltop = ((HEIGHT) / 2) - data->t_inf.wallhstrip / 2;
@@ -77,97 +77,6 @@ void	put_fov(t_vars *data)
 		if (data->t_inf.wallbot > HEIGHT)
 			data->t_inf.wallbot = HEIGHT;
 		draw_texture(data, i++);
-	}
-}
-
-void	draw_floor_cieling(t_vars *data)
-{
-	int	i;
-	int	j;
-
-	i = 0;
-	while (i < HEIGHT / 2)
-	{
-		j = 0;
-		while (j < WIDTH)
-		{
-			put_pixel_to_image(j, i, data->game->ceiling_c, data);
-			j++;
-		}
-		i++;
-	}
-	while (i < HEIGHT)
-	{
-		j = 0;
-		while (j < WIDTH)
-		{
-			put_pixel_to_image(j, i, data->game->floor_c, data);
-			j++;
-		}
-		i++;
-	}
-}
-
-int	draw_animation(t_vars *data)
-{
-	static int	frame;
-	static int	tick;
-	static int	viseted;
-
-	if (data->keys.space == 1 && !viseted)
-		viseted = 1;
-	if (viseted == 1)
-	{
-		if (++tick > 3)
-		{
-			tick = 0;
-			frame++;
-			if (frame > 4)
-			{
-				viseted = 0;
-				frame = 0;
-			}
-		}
-	}
-	else if (frame == 4)
-	{
-		frame = 0;
-		tick = 0;
-	}
-	return (frame);
-}
-
-void	draw_minimap(t_vars *data, double st_x, double st_y, int y)
-{
-	int		x;
-	double	cur_map_x;
-	int		x_map;
-	int		y_map;
-
-	while (y < (5 * 32))
-	{
-		x = 0;
-		cur_map_x = st_x;
-		while (x < (5 * 32))
-		{
-			x_map = (int)(cur_map_x / 32);
-			y_map = (int)(st_y / 32);
-			if (x <= ((5 * 32) / 2) + 5 && x >= ((5 * 32) / 2) - 5 && (y <= ((5
-							* 32) / 2) + 5 && y >= ((5 * 32) / 2) - 5))
-				put_pixel_to_image(x, y, 0xFF0000, data);
-			else if (data->map[y_map] && data->map[y_map][x_map] == '1')
-				put_pixel_to_image(x, y, 0, data);
-			else if (data->map[y_map] && data->map[y_map][x_map] == 'D')
-				put_pixel_to_image(x, y, 0x00FF00, data);
-			else if (data->map[y_map] && data->map[y_map][x_map] == 'O')
-				put_pixel_to_image(x, y, 0x0000FF, data);
-			else
-				put_pixel_to_image(x, y, 0xFFFFFF, data);
-			cur_map_x++;
-			x++;
-		}
-		st_y++;
-		y++;
 	}
 }
 
@@ -186,62 +95,6 @@ int	hook(t_vars *data)
 		(WIDTH / 2) - (data->an_arr[frame].w / 2), HEIGHT
 		- data->an_arr[frame].h);
 	return (1);
-}
-
-int	mouse_mouvement(int x, int y, t_vars *data)
-{
-	static int	f;
-
-	(void)y;
-	if (x == data->mouse_pos && f == 0)
-		data->agl_p += 0.06;
-	else if (x == data->mouse_pos && f == 1)
-		data->agl_p -= 0.06;
-	else if (abs(x - data->mouse_pos) < 7)
-		return (0);
-	if (x > data->mouse_pos)
-		data->agl_p += 0.06;
-	else if (x < data->mouse_pos)
-		data->agl_p -= 0.06;
-	data->mouse_pos = x;
-	if (x > WIDTH / 2)
-		f = 0;
-	else
-		f = 1;
-	return (0);
-}
-
-int	init_texture_ani(t_vars *vars, char *path, int dir)
-{
-	int	i;
-
-	i = 0;
-	vars->an_arr[dir].img = mlx_xpm_file_to_image(vars->mlx, path,
-			&vars->an_arr[dir].w, &vars->an_arr[dir].h);
-	if (!vars->an_arr[dir].img)
-	{
-		while (i < dir - 1)
-			mlx_destroy_image(vars->mlx, vars->an_arr[i++].img);
-		vars->exit_code = 1;
-		ft_close(vars);
-	}
-	if (dir == WEST)
-		vars->clean_flag = 1;
-	return (0);
-}
-
-void	image_help(t_vars *vars, t_game *game)
-{
-	init_texture(vars, game->file_no, NORTH);
-	init_texture(vars, game->file_so, SOUTH);
-	init_texture(vars, game->file_ea, EAST);
-	init_texture(vars, game->file_we, WEST);
-	init_texture(vars, "texture/door.xpm", 4);
-	init_texture_ani(vars, "texture/frame1.xpm", 0);
-	init_texture_ani(vars, "texture/frame2.xpm", 1);
-	init_texture_ani(vars, "texture/frame3.xpm", 2);
-	init_texture_ani(vars, "texture/frame4.xpm", 3);
-	init_texture_ani(vars, "texture/frame5.xpm", 4);
 }
 
 int	main(int c, char **v)

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d_bonus.h                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mboulagh <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: zbouchra <zbouchra@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/18 17:50:32 by mboulagh          #+#    #+#             */
-/*   Updated: 2025/09/13 10:00:57 by mboulagh         ###   ########.fr       */
+/*   Updated: 2025/09/13 11:15:37 by zbouchra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,6 +47,14 @@ typedef struct s_map
 	int	fd;
 }	t_map;
 
+typedef struct s_mmap
+{
+	int		x;
+	double	cur_map_x;
+	int		x_map;
+	int		y_map;
+}	t_mmap;
+
 typedef struct s_keys
 {
 	int	w;
@@ -63,7 +71,7 @@ typedef struct s_texture_vars
 	double	fov;
 	double	start;
 	double	step;
-	double	prepdist;
+	double	real_dist;
 	double	projplane;
 	double	wallheight;
 	double	hit_x;
@@ -135,6 +143,7 @@ typedef struct s_vars
 	t_image			*img_text;
 	t_image			img;
 	t_image			door;
+	t_mmap			mmap;
 	double			agl_p;
 	t_map			info_map;
 	int				exit_code;
@@ -215,11 +224,11 @@ int		is_arg(char *arg, t_game *game);
 int		hundle_texture_file(t_game *game, int arg);
 void	help_color(t_game *game, int arg, char **args);
 int		is_valid_color(t_game *game, int arg);
-void	print_grid(char **grid);
 int		is_valid_ext(t_game *game, char *ext, int flag_fd);
 int		ft_close(t_vars *data);
 double	normalize_angle(double angle);
-// double	distance_lenght(t_vars *data, t_cast r_vars);
+int		init_texture_ani(t_vars *vars, char *path, int dir);
+void	image_help(t_vars *vars, t_game *game);
 double	get_h_hit(t_vars *data, int index);
 double	get_v_hit(t_vars *data, int index);
 void	get_ray_distance(t_vars *data, int index);
@@ -233,4 +242,9 @@ void	init_vars(t_vars *data);
 int		init_texture(t_vars *vars, char *path, int dir);
 int		put_pixel_to_image(int x, int y, int color, t_vars *data);
 char	*ft_strncpy(char *dst, char *src, int n);
+void	draw_floor_cieling(t_vars *data);
+int		draw_animation(t_vars *data);
+void	draw_minimap_helper(t_vars *data, int y);
+void	draw_minimap(t_vars *data, double st_x, double st_y, int y);
+int		mouse_mouvement(int x, int y, t_vars *data);
 #endif

@@ -24,6 +24,7 @@ SRCB= bonus/excution_bonus/cub_bonus.c bonus/excution_bonus/inti_bonus.c bonus/e
      bonus/parsing_bonus/parsing_help1_bonus.c \
      bonus/parsing_bonus/parsing_help2_bonus.c \
      bonus/parsing_bonus/utils_bonus.c \
+	 bonus/excution_bonus/helper_bonus.c
      
 
 LOBJ=$(LSRC:.c=.o)

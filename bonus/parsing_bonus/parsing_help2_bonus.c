@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parsing_help2_bonus.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mboulagh <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: zbouchra <zbouchra@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/19 18:38:33 by mboulagh          #+#    #+#             */
-/*   Updated: 2025/09/13 09:07:47 by mboulagh         ###   ########.fr       */
+/*   Updated: 2025/09/13 11:16:07 by zbouchra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,8 +25,8 @@ int	is_wall_limit(t_game *game, int player)
 		x = 1;
 		while (x < game->x + 1)
 		{
-			if (game->new_map_2d[y][x] == '0' || ft_strchr(IS_PLAYER,
-					game->new_map_2d[y][x])
+			if (game->new_map_2d[y][x] == '0' || game->new_map_2d[y][x] == 'D'
+				|| ft_strchr(IS_PLAYER, game->new_map_2d[y][x])
 				|| game->new_map_2d[y][x] == game->player)
 			{
 				if (game->new_map_2d[y - 1][x] == ' ' || game->new_map_2d[y

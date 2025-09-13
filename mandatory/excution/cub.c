@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub.c                                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mboulagh <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: zbouchra <zbouchra@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/10 22:45:00 by mboulagh          #+#    #+#             */
-/*   Updated: 2025/09/13 10:05:38 by mboulagh         ###   ########.fr       */
+/*   Updated: 2025/09/13 10:35:26 by zbouchra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,10 +57,10 @@ void	put_fov(t_vars *data)
 		data->rays[i].angle = normalize_angle(data->t_inf.start + i
 				* data->t_inf.step);
 		get_ray_distance(data, i);
-		data->t_inf.prepdist = data->rays[i].distance * cos(data->rays[i].angle
+		data->t_inf.real_dist = data->rays[i].distance * cos(data->rays[i].angle
 				- data->agl_p);
 		data->t_inf.projplane = (WIDTH) / (2 * tan(data->t_inf.fov / 2));
-		data->t_inf.wallheight = (TILE / data->t_inf.prepdist)
+		data->t_inf.wallheight = (TILE / data->t_inf.real_dist)
 			* data->t_inf.projplane;
 		data->t_inf.wallhstrip = (int)data->t_inf.wallheight;
 		data->t_inf.walltop = ((HEIGHT) / 2) - data->t_inf.wallhstrip / 2;

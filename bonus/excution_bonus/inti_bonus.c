@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   inti_bonus.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mboulagh <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: zbouchra <zbouchra@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/12 16:38:25 by zbouchra          #+#    #+#             */
-/*   Updated: 2025/09/13 09:59:24 by mboulagh         ###   ########.fr       */
+/*   Updated: 2025/09/13 11:14:24 by zbouchra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,7 +85,5 @@ int	init_texture(t_vars *vars, char *path, int dir)
 		vars->exit_code = 1;
 		ft_close(vars);
 	}
-	if (dir == 4)
-		vars->clean_flag = 1;
 	return (0);
 }

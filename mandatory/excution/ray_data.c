@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ray_data.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mboulagh <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: zbouchra <zbouchra@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 10:07:36 by mboulagh          #+#    #+#             */
-/*   Updated: 2025/09/13 10:08:12 by mboulagh         ###   ########.fr       */
+/*   Updated: 2025/09/13 11:21:26 by zbouchra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,8 +17,8 @@ double	distance_lenght(t_vars *data, t_cast r_vars)
 	double	next_x;
 	double	next_y;
 
-	next_x = r_vars.x_intercept;
-	next_y = r_vars.y_intercept;
+	next_x = r_vars.f_xintr;
+	next_y = r_vars.f_yintr;
 	while ((int)(next_x / TILE) > 0 && (int)(next_x
 			/ TILE) <= data->info_map.line_len && (int)(next_y / TILE) > 0
 		&& (int)(next_y / TILE) <= data->info_map.num_lines
@@ -37,18 +37,18 @@ double	get_h_hit(t_vars *data, int index)
 
 	if (fabs(sin(data->rays[index].angle)) < EPS)
 		return (INFINITY);
-	r_vars.y_intercept = floor(data->player_y / TILE) * TILE;
+	r_vars.f_yintr = floor(data->player_y / TILE) * TILE;
 	if (sin(data->rays[index].angle) > 0)
 	{
-		r_vars.y_intercept += TILE;
+		r_vars.f_yintr += TILE;
 		r_vars.y_step = TILE;
 	}
 	else
 	{
-		r_vars.y_intercept -= 0.0001;
+		r_vars.f_yintr -= 0.0001;
 		r_vars.y_step = -TILE;
 	}
-	r_vars.x_intercept = data->player_x + (r_vars.y_intercept - data->player_y)
+	r_vars.f_xintr = data->player_x + (r_vars.f_yintr - data->player_y)
 		/ tan(data->rays[index].angle);
 	r_vars.x_step = r_vars.y_step / tan(data->rays[index].angle);
 	return (distance_lenght(data, r_vars));
@@ -60,18 +60,18 @@ double	get_v_hit(t_vars *data, int index)
 
 	if (fabs(cos(data->rays[index].angle)) < EPS)
 		return (INFINITY);
-	r_vars.x_intercept = floor(data->player_x / TILE) * TILE;
+	r_vars.f_xintr = floor(data->player_x / TILE) * TILE;
 	if (cos(data->rays[index].angle) > 0)
 	{
-		r_vars.x_intercept += TILE;
+		r_vars.f_xintr += TILE;
 		r_vars.x_step = TILE;
 	}
 	else
 	{
-		r_vars.x_intercept -= 0.0001;
+		r_vars.f_xintr -= 0.0001;
 		r_vars.x_step = -TILE;
 	}
-	r_vars.y_intercept = data->player_y + (r_vars.x_intercept - data->player_x)
+	r_vars.f_yintr = data->player_y + (r_vars.f_xintr - data->player_x)
 		* tan(data->rays[index].angle);
 	r_vars.y_step = r_vars.x_step * tan(data->rays[index].angle);
 	return (distance_lenght(data, r_vars));

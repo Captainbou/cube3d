@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mboulagh <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: zbouchra <zbouchra@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/18 17:50:32 by mboulagh          #+#    #+#             */
-/*   Updated: 2025/09/10 22:45:59 by mboulagh         ###   ########.fr       */
+/*   Updated: 2025/09/13 11:21:26 by zbouchra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,7 +64,7 @@ typedef struct s_texture_vars
 	double	fov;
 	double	start;
 	double	step;
-	double	prepdist;
+	double	real_dist;
 	double	projplane;
 	double	wallheight;
 	double	hit_x;
@@ -91,8 +91,8 @@ typedef enum e_direction
 
 typedef struct s_cast
 {
-	double	y_intercept;
-	double	x_intercept;
+	double	f_yintr;
+	double	f_xintr;
 	double	y_step;
 	double	x_step;
 }	t_cast;

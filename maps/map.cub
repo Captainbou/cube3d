@@ -1,13 +1,13 @@
 EA texture/zlig1.xpm
-NO texture/zlig2.xpm
+NO texture/zlig1.xpm
 SO texture/zlig1.xpm
-WE texture/zlig1.xpm
+WE texture/zlig2.xpm
 
 C 0,200,255
 F 220,100,0
 
 11111111
-1N000001
-10000001
+1W000001
+11111111
 10000001
 11111111
