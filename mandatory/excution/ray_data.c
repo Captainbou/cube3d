@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ray_data.c                                         :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mboulagh <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/09/13 10:07:36 by mboulagh          #+#    #+#             */
+/*   Updated: 2025/09/13 10:08:12 by mboulagh         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "../include/cub3d.h"
 
 double	distance_lenght(t_vars *data, t_cast r_vars)
@@ -41,6 +53,7 @@ double	get_h_hit(t_vars *data, int index)
 	r_vars.x_step = r_vars.y_step / tan(data->rays[index].angle);
 	return (distance_lenght(data, r_vars));
 }
+
 double	get_v_hit(t_vars *data, int index)
 {
 	t_cast	r_vars;
@@ -82,6 +95,7 @@ void	get_ray_distance(t_vars *data, int index)
 		data->rays[index].h_inter = 0;
 	}
 }
+
 int	get_der(t_vars *data, int i)
 {
 	if (data->rays[i].h_inter == 0)

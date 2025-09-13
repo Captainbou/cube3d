@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   inti.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mboulagh <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/09/13 10:05:11 by mboulagh          #+#    #+#             */
+/*   Updated: 2025/09/13 10:06:39 by mboulagh         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "../include/cub3d.h"
 
 void	init_game_data(t_game *game, char *file)
@@ -47,7 +59,7 @@ void	init_vars(t_vars *data)
 
 int	init_texture(t_vars *vars, char *path, int dir)
 {
-	int i;
+	int	i;
 
 	i = 0;
 	vars->img_arr[dir].img = mlx_xpm_file_to_image(vars->mlx, path,
@@ -60,9 +72,9 @@ int	init_texture(t_vars *vars, char *path, int dir)
 		ft_close(vars);
 	}
 	vars->img_arr[dir].img_ptr = mlx_get_data_addr(vars->img_arr[dir].img,
-													&vars->img_arr[dir].bits_per_pixel,
-													&vars->img_arr[dir].size_len,
-													&vars->img_arr[dir].endianess);
+			&vars->img_arr[dir].bits_per_pixel,
+			&vars->img_arr[dir].size_len,
+			&vars->img_arr[dir].endianess);
 	if (!vars->img_arr[dir].img_ptr)
 	{
 		while (i < dir)

@@ -6,7 +6,7 @@
 /*   By: mboulagh <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/10 22:45:00 by mboulagh          #+#    #+#             */
-/*   Updated: 2025/09/10 22:59:15 by mboulagh         ###   ########.fr       */
+/*   Updated: 2025/09/13 10:05:38 by mboulagh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,6 +43,7 @@ void	draw_texture(t_vars *data, int i)
 		put_pixel_to_image(i, y++, data->t_inf.color, data);
 	}
 }
+
 void	put_fov(t_vars *data)
 {
 	int	i;

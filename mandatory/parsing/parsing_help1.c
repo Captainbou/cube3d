@@ -6,7 +6,7 @@
 /*   By: mboulagh <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/19 18:36:49 by mboulagh          #+#    #+#             */
-/*   Updated: 2025/09/10 22:56:20 by mboulagh         ###   ########.fr       */
+/*   Updated: 2025/09/13 10:09:39 by mboulagh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,20 +45,22 @@ void	help_color(t_game *game, int arg, char **args)
 		game->floor[0] = ft_atoi(args[0]);
 		game->floor[1] = ft_atoi(args[1]);
 		game->floor[2] = ft_atoi(args[2]);
-		game->floor_c = (game->floor[0] << 16) | (game->floor[1] << 8) | (game->floor[2]);
+		game->floor_c = (game->floor[0] << 16) | (game->floor[1] << 8)
+			| (game->floor[2]);
 	}
 	else if (arg == C)
 	{
 		game->color[0] = ft_atoi(args[0]);
 		game->color[1] = ft_atoi(args[1]);
 		game->color[2] = ft_atoi(args[2]);
-		game->ceiling_c = (game->color[0] << 16) | (game->color[1] << 8) | (game->color[2]);
+		game->ceiling_c = (game->color[0] << 16) | (game->color[1] << 8)
+			| (game->color[2]);
 	}
 	i = 0;
 	while (i++ < 3)
 	{
 		if ((arg == C && game->color[i - 1] > 255) || (arg == F && game->floor[i
-				- 1] > 255))
+					- 1] > 255))
 			puts_error("R,G,B colors in range color [0,255]");
 	}
 }
@@ -140,8 +142,8 @@ int	get_new_map(t_game *game)
 	while (game->map_2d && game->map_2d[i])
 	{
 		ft_memcpy(game->new_map_2d[j] + 1,
-					game->map_2d[i],
-					ft_strlen(game->map_2d[i]));
+			game->map_2d[i],
+			ft_strlen(game->map_2d[i]));
 		i++;
 		j++;
 	}

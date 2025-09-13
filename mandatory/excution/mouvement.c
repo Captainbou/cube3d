@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   mouvement.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mboulagh <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/09/13 10:07:11 by mboulagh          #+#    #+#             */
+/*   Updated: 2025/09/13 10:07:25 by mboulagh         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "../include/cub3d.h"
 
 int	move_player(t_vars *d, double angle)
@@ -63,6 +75,7 @@ int	key_press(int key, t_vars *vars)
 		vars->keys.left = 1;
 	return (0);
 }
+
 int	ft_move_(t_vars *vars)
 {
 	if (vars->keys.w == 1)
