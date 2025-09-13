@@ -6,7 +6,7 @@
 /*   By: mboulagh <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/12 16:38:25 by zbouchra          #+#    #+#             */
-/*   Updated: 2025/09/13 09:05:29 by mboulagh         ###   ########.fr       */
+/*   Updated: 2025/09/13 09:59:24 by mboulagh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,7 +47,8 @@ void	init_vars(t_vars *data)
 		data->img.img = mlx_new_image(data->mlx, WIDTH, HEIGHT);
 		if (data->img.img)
 			data->img.img_ptr = mlx_get_data_addr(data->img.img,
-					&data->img.bits_per_pixel, &data->img.size_len,
+					&data->img.bits_per_pixel,
+					&data->img.size_len,
 					&data->img.endianess);
 	}
 	if (!data->mlx || !data->win || !data->rays || !data->img.img
@@ -74,7 +75,8 @@ int	init_texture(t_vars *vars, char *path, int dir)
 		ft_close(vars);
 	}
 	vars->img_arr[dir].img_ptr = mlx_get_data_addr(vars->img_arr[dir].img,
-			&vars->img_arr[dir].bits_per_pixel, &vars->img_arr[dir].size_len,
+			&vars->img_arr[dir].bits_per_pixel,
+			&vars->img_arr[dir].size_len,
 			&vars->img_arr[dir].endianess);
 	if (!vars->img_arr[dir].img_ptr)
 	{

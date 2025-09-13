@@ -6,17 +6,14 @@
 /*   By: mboulagh <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/12 16:38:19 by zbouchra          #+#    #+#             */
-/*   Updated: 2025/09/13 09:05:01 by mboulagh         ###   ########.fr       */
+/*   Updated: 2025/09/13 09:58:38 by mboulagh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include_bonus/cub3d_bonus.h"
 
-void	draw_texture(t_vars *data, int i)
+void	draw_tex_help(t_vars *data, int i)
 {
-	int		y;
-	char	*pos;
-
 	data->rays[i].dir = get_der(data, i);
 	data->img_text = &data->img_arr[data->rays[i].dir];
 	if (data->rays[i].is_door_h == 1 || data->rays[i].is_door_v == 1)
@@ -25,6 +22,14 @@ void	draw_texture(t_vars *data, int i)
 		* cos(data->rays[i].angle);
 	data->t_inf.hit_y = data->player_y + data->rays[i].distance
 		* sin(data->rays[i].angle);
+}
+
+void	draw_texture(t_vars *data, int i)
+{
+	int		y;
+	char	*pos;
+
+	draw_tex_help(data, i);
 	if (data->rays[i].dir == EAST || data->rays[i].dir == WEST)
 		data->t_inf.wall_x = fmod(data->t_inf.hit_y, TILE) / TILE;
 	else
@@ -103,52 +108,12 @@ void	draw_floor_cieling(t_vars *data)
 	}
 }
 
-int	hook(t_vars *data)
+int	draw_animation(t_vars *data)
 {
-	static int	frame = 0;
-	static int	tick = 0;
-	static int	viseted = 0;
-	int			y;
-	double		start_map_x;
-	double		start_map_y;
-	int			x;
-	double		current_map_x;
-	int			x_map;
-	int			y_map;
+	static int	frame;
+	static int	tick;
+	static int	viseted;
 
-	draw_floor_cieling(data);
-	ft_move_(data);
-	put_fov(data);
-	y = 0;
-	start_map_x = data->player_x - (2.5 * 32);
-	start_map_y = data->player_y - (2.5 * 32);
-	while (y < (5 * 32))
-	{
-		x = 0;
-		current_map_x = start_map_x;
-		while (x < (5 * 32))
-		{
-			x_map = (int)(current_map_x / 32);
-			y_map = (int)(start_map_y / 32);
-			if (x <= ((5 * 32) / 2) + 5 && x >= ((5 * 32) / 2) - 5 && (y <= ((5
-							* 32) / 2) + 5 && y >= ((5 * 32) / 2) - 5))
-				put_pixel_to_image(x, y, 0xFF0000, data);
-			else if (data->map[y_map] && data->map[y_map][x_map] == '1')
-				put_pixel_to_image(x, y, 0, data);
-			else if (data->map[y_map] && data->map[y_map][x_map] == 'D')
-				put_pixel_to_image(x, y, 0x00FF00, data);
-			else if (data->map[y_map] && data->map[y_map][x_map] == 'O')
-				put_pixel_to_image(x, y, 0x0000FF, data);
-			else
-				put_pixel_to_image(x, y, 0xFFFFFF, data);
-			current_map_x++;
-			x++;
-		}
-		start_map_y++;
-		y++;
-	}
-	// put_pixel_to_image(x / 2, y/2, 0, data);
-	mlx_put_image_to_window(data->mlx, data->win, data->img.img, 0, 0);
 	if (data->keys.space == 1 && !viseted)
 		viseted = 1;
 	if (viseted == 1)
@@ -169,6 +134,54 @@ int	hook(t_vars *data)
 		frame = 0;
 		tick = 0;
 	}
+	return (frame);
+}
+
+void	draw_minimap(t_vars *data, double st_x, double st_y, int y)
+{
+	int		x;
+	double	cur_map_x;
+	int		x_map;
+	int		y_map;
+
+	while (y < (5 * 32))
+	{
+		x = 0;
+		cur_map_x = st_x;
+		while (x < (5 * 32))
+		{
+			x_map = (int)(cur_map_x / 32);
+			y_map = (int)(st_y / 32);
+			if (x <= ((5 * 32) / 2) + 5 && x >= ((5 * 32) / 2) - 5 && (y <= ((5
+							* 32) / 2) + 5 && y >= ((5 * 32) / 2) - 5))
+				put_pixel_to_image(x, y, 0xFF0000, data);
+			else if (data->map[y_map] && data->map[y_map][x_map] == '1')
+				put_pixel_to_image(x, y, 0, data);
+			else if (data->map[y_map] && data->map[y_map][x_map] == 'D')
+				put_pixel_to_image(x, y, 0x00FF00, data);
+			else if (data->map[y_map] && data->map[y_map][x_map] == 'O')
+				put_pixel_to_image(x, y, 0x0000FF, data);
+			else
+				put_pixel_to_image(x, y, 0xFFFFFF, data);
+			cur_map_x++;
+			x++;
+		}
+		st_y++;
+		y++;
+	}
+}
+
+int	hook(t_vars *data)
+{
+	int	frame;
+
+	draw_floor_cieling(data);
+	ft_move_(data);
+	put_fov(data);
+	draw_minimap(data, data->player_x - (2.5 * 32), data->player_y - (2.5 * 32),
+		0);
+	mlx_put_image_to_window(data->mlx, data->win, data->img.img, 0, 0);
+	frame = draw_animation(data);
 	mlx_put_image_to_window(data->mlx, data->win, data->an_arr[frame].img,
 		(WIDTH / 2) - (data->an_arr[frame].w / 2), HEIGHT
 		- data->an_arr[frame].h);
@@ -197,6 +210,7 @@ int	mouse_mouvement(int x, int y, t_vars *data)
 		f = 1;
 	return (0);
 }
+
 int	init_texture_ani(t_vars *vars, char *path, int dir)
 {
 	int	i;
@@ -216,6 +230,20 @@ int	init_texture_ani(t_vars *vars, char *path, int dir)
 	return (0);
 }
 
+void	image_help(t_vars *vars, t_game *game)
+{
+	init_texture(vars, game->file_no, NORTH);
+	init_texture(vars, game->file_so, SOUTH);
+	init_texture(vars, game->file_ea, EAST);
+	init_texture(vars, game->file_we, WEST);
+	init_texture(vars, "texture/door.xpm", 4);
+	init_texture_ani(vars, "texture/frame1.xpm", 0);
+	init_texture_ani(vars, "texture/frame2.xpm", 1);
+	init_texture_ani(vars, "texture/frame3.xpm", 2);
+	init_texture_ani(vars, "texture/frame4.xpm", 3);
+	init_texture_ani(vars, "texture/frame5.xpm", 4);
+}
+
 int	main(int c, char **v)
 {
 	t_vars	vars;
@@ -231,25 +259,10 @@ int	main(int c, char **v)
 	vars.map = game.new_map_2d;
 	vars.game = &game;
 	init_vars(&vars);
-	init_texture(&vars, game.file_no, NORTH);
-	init_texture(&vars, game.file_so, SOUTH);
-	init_texture(&vars, game.file_ea, EAST);
-	init_texture(&vars, game.file_we, WEST);
-	init_texture(&vars, "texture/door.xpm", 4);
-	init_texture_ani(&vars, "texture/frame1.xpm", 0);
-	init_texture_ani(&vars, "texture/frame2.xpm", 1);
-	init_texture_ani(&vars, "texture/frame3.xpm", 2);
-	init_texture_ani(&vars, "texture/frame4.xpm", 3);
-	init_texture_ani(&vars, "texture/frame5.xpm", 4);
-	// vars.door.img = mlx_xpm_file_to_image(vars.mlx, "door.xpm",
-	// &vars.door.w,
-	// &vars.door.h);
-	// if(vars.door.img)
-	//     puts("hh");
+	image_help(&vars, &game);
 	vars.player_x = game.player_x;
 	vars.player_y = game.player_y;
 	vars.agl_p = game.init_angle;
-	// mlx_put_image_to_window(vars.mlx,vars.win,vars.an_arr[4].img,0,0);
 	mlx_hook(vars.win, 3, 0, key_rel, &vars);
 	mlx_hook(vars.win, 6, (1L << 17), mouse_mouvement, &vars);
 	mlx_hook(vars.win, 2, 0, key_press, &vars);
