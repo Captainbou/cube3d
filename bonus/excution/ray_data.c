@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ray_data.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zbouchra <zbouchra@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: mboulagh <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/12 16:38:33 by zbouchra          #+#    #+#             */
-/*   Updated: 2025/09/12 16:59:00 by zbouchra         ###   ########.fr       */
+/*   Updated: 2025/09/13 08:51:43 by mboulagh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -120,9 +120,9 @@ int	get_der(t_vars *data, int i)
 	else if (data->rays[i].h_inter == 1)
 	{
 		if (data->rays[i].angle > 0 && data->rays[i].angle < M_PI)
-			return (NORTH);
-		else
 			return (SOUTH);
+		else
+			return (NORTH);
 	}
 	return (0);
 }

@@ -1,5 +1,5 @@
-NAME=cub
-NB=cub_bonus
+NAME=cub3D
+NB=cub3D_bonus
 LSRC=utils/ft_atoi.c \
        utils/ft_bzero.c \
        utils/ft_calloc.c \

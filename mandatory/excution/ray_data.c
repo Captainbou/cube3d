@@ -94,9 +94,9 @@ int	get_der(t_vars *data, int i)
 	else if (data->rays[i].h_inter == 1)
 	{
 		if (data->rays[i].angle > 0 && data->rays[i].angle < M_PI)
-			return (NORTH);
-		else
 			return (SOUTH);
+		else
+			return (NORTH);
 	}
 	return (0);
 }

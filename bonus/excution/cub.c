@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub.c                                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zbouchra <zbouchra@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: mboulagh <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/12 16:38:19 by zbouchra          #+#    #+#             */
-/*   Updated: 2025/09/12 16:38:20 by zbouchra         ###   ########.fr       */
+/*   Updated: 2025/09/13 08:42:56 by mboulagh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -235,12 +235,12 @@ int	main(int c, char **v)
 	init_texture(&vars, game.file_so, SOUTH);
 	init_texture(&vars, game.file_ea, EAST);
 	init_texture(&vars, game.file_we, WEST);
-	init_texture(&vars, "door.xpm", 4);
-	init_texture_ani(&vars, "1.xpm", 0);
-	init_texture_ani(&vars, "2.xpm", 1);
-	init_texture_ani(&vars, "3.xpm", 2);
-	init_texture_ani(&vars, "4.xpm", 3);
-	init_texture_ani(&vars, "5.xpm", 4);
+	init_texture(&vars, "texture/door.xpm", 4);
+	init_texture_ani(&vars, "texture/frame1.xpm", 0);
+	init_texture_ani(&vars, "texture/frame2.xpm", 1);
+	init_texture_ani(&vars, "texture/frame3.xpm", 2);
+	init_texture_ani(&vars, "texture/frame4.xpm", 3);
+	init_texture_ani(&vars, "texture/frame5.xpm", 4);
 	// vars.door.img = mlx_xpm_file_to_image(vars.mlx, "door.xpm",
 	// &vars.door.w,
 	// &vars.door.h);

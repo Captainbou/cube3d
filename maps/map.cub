@@ -1,7 +1,7 @@
-EA z1.xpm
-NO z1.xpm
-SO z1.xpm
-WE z1.xpm
+EA texture/zlig1.xpm
+NO texture/zlig2.xpm
+SO texture/zlig1.xpm
+WE texture/zlig1.xpm
 
 C 0,200,255
 F 220,100,0
@@ -9,5 +9,5 @@ F 220,100,0
 11111111
 1N000001
 10000001
-1000N001
+10000001
 11111111
