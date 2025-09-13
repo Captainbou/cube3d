@@ -1,16 +1,16 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ray_data.c                                         :+:      :+:    :+:   */
+/*   ray_data_bonus.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mboulagh <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/12 16:38:33 by zbouchra          #+#    #+#             */
-/*   Updated: 2025/09/13 08:51:43 by mboulagh         ###   ########.fr       */
+/*   Updated: 2025/09/13 09:05:42 by mboulagh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../include/cub3d.h"
+#include "../include_bonus/cub3d_bonus.h"
 
 double	distance_lenght(t_vars *data, t_cast r_vars, int index, int h)
 {

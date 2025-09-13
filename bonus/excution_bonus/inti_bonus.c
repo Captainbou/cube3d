@@ -1,16 +1,16 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   inti.c                                             :+:      :+:    :+:   */
+/*   inti_bonus.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zbouchra <zbouchra@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: mboulagh <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/12 16:38:25 by zbouchra          #+#    #+#             */
-/*   Updated: 2025/09/12 16:50:27 by zbouchra         ###   ########.fr       */
+/*   Updated: 2025/09/13 09:05:29 by mboulagh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../include/cub3d.h"
+#include "../include_bonus/cub3d_bonus.h"
 
 void	init_game_data(t_game *game, char *file)
 {

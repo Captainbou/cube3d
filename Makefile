@@ -19,11 +19,11 @@ SRC= mandatory/excution/cub.c mandatory/excution/inti.c mandatory/excution/mouve
      mandatory/parsing/utils.c \
      
 
-SRCB= bonus/excution/cub.c bonus/excution/inti.c bonus/excution/mouvement.c bonus/excution/ray_data.c bonus/excution/utils.c \
-     bonus/parsing/parsing.c \
-     bonus/parsing/parsing_help1.c \
-     bonus/parsing/parsing_help2.c \
-     bonus/parsing/utils.c \
+SRCB= bonus/excution_bonus/cub_bonus.c bonus/excution_bonus/inti_bonus.c bonus/excution_bonus/mouvement_bonus.c bonus/excution_bonus/ray_data_bonus.c bonus/excution_bonus/utils_bonus.c \
+     bonus/parsing_bonus/parsing_bonus.c \
+     bonus/parsing_bonus/parsing_help1_bonus.c \
+     bonus/parsing_bonus/parsing_help2_bonus.c \
+     bonus/parsing_bonus/utils_bonus.c \
      
 
 LOBJ=$(LSRC:.c=.o)
@@ -41,7 +41,7 @@ utils/%.o : utils/%.c mandatory/include/cub3d.h
 mandatory/%.o : mandatory/%.c mandatory/include/cub3d.h
 	$(CC) $(FLAGS) -c $< -o $@
 
-bonus/%.o : bonus/%.c bonus/include/cub3d.h
+bonus/%.o : bonus/%.c bonus/include_bonus/cub3d_bonus.h
 	$(CC) $(FLAGS) -c $< -o $@
 
 all: $(NAME)

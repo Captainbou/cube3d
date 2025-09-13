@@ -1,16 +1,16 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   parsing_help1.c                                    :+:      :+:    :+:   */
+/*   parsing_help1_bonus.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mboulagh <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/19 18:36:49 by mboulagh          #+#    #+#             */
-/*   Updated: 2025/09/08 16:08:04 by mboulagh         ###   ########.fr       */
+/*   Updated: 2025/09/13 09:07:43 by mboulagh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../include/cub3d.h"
+#include "../include_bonus/cub3d_bonus.h"
 
 int	hundle_texture_file(t_game *game, int arg)
 {
